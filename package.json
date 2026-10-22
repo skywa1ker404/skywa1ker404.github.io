@@ -1,0 +1,16 @@
+{
+  "name": "skywa1ker404.github.io",
+  "private": true,
+  "type": "module",
+  "description": "Skywa1ker404's Studio: static site, prerendered by scripts/build.mjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "assets": "python3 scripts/make-assets.py",
+    "audit": "node scripts/build.mjs && python3 scripts/audit.py",
+    "serve": "python3 -m http.server 8000",
+    "design:review": "21st review index.html apps about support privacy 404.html styles.css script.js",
+    "design:check": "21st init --design-context --check",
+    "ui:update": "uipro update"
+  },
+  "engines": { "node": ">=18" }
+}
