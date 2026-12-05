@@ -12,7 +12,18 @@
     "repo": "skywa1ker404/Absencium",
     "icon": "assets/absencium-icon.png",
     "banner": "",
-    "screenshots": [],
+    "screenshots": [
+      "assets/absencium/phone-home.webp",
+      "assets/absencium/phone-attendance.webp",
+      "assets/absencium/phone-timetable.webp",
+      "assets/absencium/phone-vault.webp",
+      "assets/absencium/phone-editor.webp",
+      "assets/absencium/phone-editor-ai.webp",
+      "assets/absencium/phone-study.webp",
+      "assets/absencium/phone-exams.webp",
+      "assets/absencium/phone-ai.webp",
+      "assets/absencium/phone-appearance.webp"
+    ],
     "website": "",
     "playStore": "",
     "appStore": "",
@@ -36,24 +47,32 @@
     ],
     "features": [
       {
-        "title": "Notes vault",
-        "content": "Organise notes by subject and date, with written entries and a place for material from classes you missed."
+        "title": "Attendance",
+        "content": "Mark lectures present, absent, excused, extra or bunked. See your percentage per subject, a bunk buffer, a month calendar, a timetable, holidays and exam days, and what-if planning."
       },
       {
-        "title": "Attendance",
-        "content": "Planned: track present and absent days, see your attendance percentage, and set the overview the way your school counts it."
+        "title": "Vault",
+        "content": "One folder per subject with a block editor for text, tables, photos, sketches and recordings, a syllabus tree, drafts, search across everything and a trash you can restore from."
+      },
+      {
+        "title": "Study tools",
+        "content": "Focus timer, stopwatch and breaks, flashcards, grades and GPA, a calendar with a to-do list, and exports to calendar, CSV and PDF."
       },
       {
         "title": "Reminders",
-        "content": "Organise assignment deadlines, homework, and important academic tasks."
+        "content": "Reminders before lectures and exams, or when your attendance slips under your goal. All off until you choose them."
       },
       {
-        "title": "Calendar",
-        "content": "View academic dates and manage holidays and other schedule changes."
+        "title": "AI, optional",
+        "content": "Off by default. Add your own provider and key to chat or to summarise, shorten, translate or quiz yourself from a note. Nothing is sent until you press an AI button."
       },
       {
-        "title": "Offline-first approach",
-        "content": "Designed to keep core student organisation features useful without requiring a cloud account."
+        "title": "Looks",
+        "content": "Light, dark and Monet colours, 24 presets or your own hex colours, Liquid Glass and other styles, and settings for corner radius, bottom bar and avatar."
+      },
+      {
+        "title": "Offline-first",
+        "content": "Core features work without a connection or an account. Your data stays on the phone and moves only when you make a backup."
       }
     ],
     "details": [
@@ -63,7 +82,7 @@
       },
       {
         "title": "Compatibility",
-        "content": "Android application. The supported Android versions and device requirements will be listed once verified against a published release."
+        "content": "Android 9.0 (API 28) or newer."
       },
       {
         "title": "Permissions",
@@ -74,6 +93,64 @@
         "content": "The project repository declares GPL-3.0. Review the repository's current LICENSE and third-party notices for the exact terms and attribution requirements."
       }
     ],
-    "blurb": "an organiser for students who miss class: notes, attendance and deadlines in one place, built to work offline."
+    "blurb": "an organiser for students who miss class: notes, attendance and deadlines in one place, built to work offline.",
+    "ogImage": "/assets/absencium/og.png",
+    "screenshotAlts": [
+      "Home: attendance percentage with a bunk buffer, absences without notes, next lecture. An illustration with invented content.",
+      "Attendance: month calendar and subject progress bars with a goal marker. An illustration with invented content.",
+      "Timetable: lectures for one day, with a copy-day option. An illustration with invented content.",
+      "Vault: one folder per subject with note counts. An illustration with invented content.",
+      "Note editor with the block toolbar. An illustration with invented content.",
+      "Note editor with the AI actions sheet. An illustration with invented content.",
+      "Study: focus timers and study tools. An illustration with invented content.",
+      "Exam countdown cards with dates and priority. An illustration with invented content.",
+      "AI chat with starter suggestions. An illustration with invented content.",
+      "Appearance: mode, colour and style options. An illustration with invented content."
+    ],
+    "tour": [
+      {
+        "image": "assets/absencium/feature-attendance.png",
+        "alt": "Attendance that does the maths: the attendance calendar and subject bars next to the timetable editor. An illustration with invented content.",
+        "width": 1400,
+        "height": 640
+      },
+      {
+        "image": "assets/absencium/feature-vault.png",
+        "alt": "A vault for your notes: subject folders next to the note editor. An illustration with invented content.",
+        "width": 1400,
+        "height": 640
+      },
+      {
+        "image": "assets/absencium/feature-study.png",
+        "alt": "Study tools in one place: timers, tools and the exam countdown. An illustration with invented content.",
+        "width": 1400,
+        "height": 640
+      },
+      {
+        "image": "assets/absencium/feature-ai.png",
+        "alt": "AI on your terms: the AI chat next to the note editor and its AI actions. An illustration with invented content.",
+        "width": 1400,
+        "height": 640
+      },
+      {
+        "image": "assets/absencium/feature-looks.png",
+        "alt": "Make it your own: the Appearance screen next to the home screen. An illustration with invented content.",
+        "width": 1400,
+        "height": 640
+      },
+      {
+        "image": "assets/absencium/presets.png",
+        "alt": "Eight of the colour presets as small previews: Nord, Dracula, Gruvbox, Catppuccin, Solarized, Rose Pine, Tokyo Night and Monochrome",
+        "width": 1400,
+        "height": 560
+      }
+    ],
+    "privacyImage": {
+      "image": "assets/absencium/privacy.png",
+      "alt": "Notes, attendance and settings stay on the phone; only what you send to an AI provider you chose ever leaves it",
+      "width": 1400,
+      "height": 560
+    },
+    "apkNote": "Almost every phone from the last several years needs the arm64-v8a file. Very old 32-bit phones need armeabi-v7a, and x86_64 is for emulators and some Chromebooks."
   }
 ]

@@ -197,7 +197,7 @@ function installSteps(p) {
   return `<ol class="steps">
     <li>
       <h3>Download the APK</h3>
-      <p>Open the project's Releases page on GitHub and download the APK for your phone. If you're not sure which one, pick the file named <em>universal</em>. Most recent phones use <code>arm64-v8a</code>.</p>
+      <p>Open the project's Releases page on GitHub and download the APK for your phone. ${p?.apkNote ? esc(p.apkNote) : "If you're not sure which one, pick the file named <em>universal</em>. Most recent phones use <code>arm64-v8a</code>."}</p>
     </li>
     <li>
       <h3>Allow the install</h3>
@@ -341,6 +341,24 @@ function appPage(p) {
   const list = (a) => (Array.isArray(a) ? a : []);
   const block = (items) =>
     items.map((it) => `<div class="entry"><h3>${esc(it.title)}</h3><p>${esc(it.content)}</p></div>`).join("");
+  // Pictures are illustrations with invented content (see data/projects.json), so every block that shows them says so.
+  const shots = list(p.screenshots);
+  const shotAlts = list(p.screenshotAlts);
+  const tour = list(p.tour);
+  const fig = (it) => `<figure><img src="/${esc(it.image)}" alt="${esc(it.alt)}" width="${Number(it.width)}" height="${Number(it.height)}" loading="lazy" decoding="async"></figure>`;
+  const shotsSection = shots.length ? `<section class="section section-tight" aria-labelledby="look-inside">
+      <div class="wrap">
+        <h2 id="look-inside">A look inside</h2>
+        <p class="muted shots-note">Illustrations with invented subjects and notes, not screenshots.</p>
+        <ul class="shots" tabindex="0" aria-label="Screens of ${esc(p.name)}">${shots.map((src, i) => `<li><img src="/${esc(src)}" alt="${esc(shotAlts[i] || p.name + " screen")}" width="220" height="425" loading="lazy" decoding="async"></li>`).join("")}</ul>
+      </div>
+    </section>` : "";
+  const tourSection = tour.length ? `<section class="section" aria-labelledby="tour">
+      <div class="wrap">
+        <h2 id="tour">Feature tour</h2>
+        <div class="tour">${tour.map(fig).join("")}</div>
+      </div>
+    </section>` : "";
 
   const body = `
     <section class="page-head app-head">
@@ -367,6 +385,8 @@ function appPage(p) {
       </div>
     </section>
 
+    ${shotsSection}
+
     <section class="section section-tight" aria-labelledby="about-app">
       <div class="wrap split">
         <div class="split-head"><h2 id="about-app">About ${esc(p.name)}</h2></div>
@@ -384,6 +404,8 @@ function appPage(p) {
       </div>
     </section>` : ""}
 
+    ${tourSection}
+
     ${list(p.dataSafety).length ? `<section class="section" aria-labelledby="safety">
       <div class="wrap split">
         <div class="split-head">
@@ -391,7 +413,8 @@ function appPage(p) {
           <p class="muted">Written by the developer. It isn't an independent security audit.</p>
         </div>
         <div class="stack">${block(list(p.dataSafety))}${p.privacySummary ? `<p class="muted">${esc(p.privacySummary)}</p>` : ""}</div>
-      </div>
+      </div>${p.privacyImage ? `
+      <div class="wrap tour">${fig(p.privacyImage)}</div>` : ""}
     </section>` : ""}
 
     <section class="section" aria-labelledby="install-app">
@@ -430,6 +453,7 @@ function appPage(p) {
     description: `${p.description || p.tagline} ${list(p.platforms).join(", ")} app, ${p.license || "open source"}, ${p.status ? p.status.toLowerCase() : "source on GitHub"}.`.replace(/\s+/g, " "),
     body,
     ogType: "website",
+    ogImage: p.ogImage,
     jsonld: {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",

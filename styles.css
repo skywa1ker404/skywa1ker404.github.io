@@ -535,3 +535,14 @@ body { padding-bottom: 4.5rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Illustrations on app pages */
+.shots-note { margin: -1rem 0 0.5rem; }
+.shots { display: flex; gap: 1.25rem; overflow-x: auto; padding: 1rem 0 1.5rem; margin: 0; list-style: none; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.shots:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+.shots li { flex: none; scroll-snap-align: start; }
+.shots img { display: block; width: 220px; height: auto; }
+.tour { display: grid; gap: 1.5rem; margin-top: 0; }
+.tour figure { margin: 0; }
+.tour img { display: block; width: 100%; height: auto; border-radius: 1.25rem; border: 1px solid var(--line); }
+.wrap.tour { margin-top: 2rem; }
