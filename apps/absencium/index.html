@@ -28,7 +28,7 @@
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
-  <script>(function(){try{var t=localStorage.getItem("site-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}})()</script>
+  <script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("site-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}})()</script>
   <script src="/script.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Absencium","description":"A student organiser for missed-class notes, attendance, reminders, assignments, and academic planning.","applicationCategory":"EducationalApplication","operatingSystem":"Android","url":"https://skywa1ker404.github.io/apps/absencium/","image":"https://skywa1ker404.github.io/assets/absencium-icon.png","license":"https://www.gnu.org/licenses/gpl-3.0.html","codeRepository":"https://github.com/skywa1ker404/Absencium","author":{"@type":"Person","name":"Skywa1ker404","url":"https://github.com/skywa1ker404"}}</script>
 </head>
@@ -54,6 +54,7 @@
             <p class="lede">Your student companion.</p>
             <div class="actions">
               <a class="btn btn-primary" href="https://github.com/skywa1ker404/Absencium/releases" target="_blank" rel="noopener noreferrer" data-download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.2-4.2M12 15l4.2-4.2M5 20h14"/></svg><span>Get the app</span></a>
+              <button class="btn btn-secondary" type="button" data-changelog><span>Changelog</span></button>
               <a class="btn btn-secondary" href="https://github.com/skywa1ker404/Absencium" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4"/></svg><span>Source</span><svg class="icon icon-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 16 16 8M9 8h7v7"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
             </div>
           </div>
@@ -68,11 +69,18 @@
       </div>
     </section>
 
-    <section class="section section-tight" aria-labelledby="look-inside">
+    <section class="section section-tight showcase-section" aria-labelledby="look-inside">
       <div class="wrap">
         <h2 id="look-inside">A look inside</h2>
         <p class="muted shots-note">Illustrations with invented subjects and notes, not screenshots.</p>
-        <ul class="shots" tabindex="0" aria-label="Screens of Absencium"><li><img src="/assets/absencium/phone-home.webp" alt="Home: attendance percentage with a bunk buffer, absences without notes, next lecture. An illustration with invented content." width="220" height="425" loading="lazy" decoding="async"></li><li><img src="/assets/absencium/phone-attendance.webp" alt="Attendance: month calendar and subject progress bars with a goal marker. An illustration with invented content." width="220" height="425" loading="lazy" decoding="async"></li><li><img src="/assets/absencium/phone-timetable.webp" alt="Timetable: lectures for one day, with a copy-day option. An illustration with invented content." width="220" height="425" loading="lazy" decoding="async"></li><li><img src="/assets/absencium/phone-vault.webp" alt="Vault: one folder per subject with note counts. An illustration with invented content." width="220" height="425" loading="lazy" decoding="async"></li><li><img src="/assets/absencium/phone-editor.webp" alt="Note editor with the block toolbar. An illustration with invented content." width="220" height="425" loading="lazy" decoding="async"></li><li><img src="/assets/absencium/phone-editor-ai.webp" alt="Note editor with the AI actions sheet. An illustration with invented content." width="220" height="425" loading="lazy" decoding="async"></li><li><img src="/assets/absencium/phone-study.webp" alt="Study: focus timers and study tools. An illustration with invented content." width="220" height="425" loading="lazy" decoding="async"></li><li><img src="/assets/absencium/phone-exams.webp" alt="Exam countdown cards with dates and priority. An illustration with invented content." width="220" height="425" loading="lazy" decoding="async"></li><li><img src="/assets/absencium/phone-ai.webp" alt="AI chat with starter suggestions. An illustration with invented content." width="220" height="425" loading="lazy" decoding="async"></li><li><img src="/assets/absencium/phone-appearance.webp" alt="Appearance: mode, colour and style options. An illustration with invented content." width="220" height="425" loading="lazy" decoding="async"></li></ul>
+        <div class="showcase" data-showcase aria-label="Screens of Absencium">
+          <div class="showcase-stage"><div class="phones"><figure class="phone" data-label="Home" data-text="Your percentage, the bunk buffer, absences without notes and what is next."><img src="/assets/absencium/phone-home.webp" alt="Home: attendance percentage with a bunk buffer, absences without notes, next lecture. An illustration with invented content." width="440" height="850" fetchpriority="high" decoding="async"><figcaption><strong>Home</strong> Your percentage, the bunk buffer, absences without notes and what is next.</figcaption></figure><figure class="phone" data-label="Attendance" data-text="A month calendar and a progress bar for every subject, with your goal marked."><img src="/assets/absencium/phone-attendance.webp" alt="Attendance: month calendar and subject progress bars with a goal marker. An illustration with invented content." width="440" height="850" loading="lazy" decoding="async"><figcaption><strong>Attendance</strong> A month calendar and a progress bar for every subject, with your goal marked.</figcaption></figure><figure class="phone" data-label="Timetable" data-text="Weekly lectures with room, teacher and type, searchable and copyable between days."><img src="/assets/absencium/phone-timetable.webp" alt="Timetable: lectures for one day, with a copy-day option. An illustration with invented content." width="440" height="850" loading="lazy" decoding="async"><figcaption><strong>Timetable</strong> Weekly lectures with room, teacher and type, searchable and copyable between days.</figcaption></figure><figure class="phone" data-label="Vault" data-text="One folder per subject, with finished notes and guides counted."><img src="/assets/absencium/phone-vault.webp" alt="Vault: one folder per subject with note counts. An illustration with invented content." width="440" height="850" loading="lazy" decoding="async"><figcaption><strong>Vault</strong> One folder per subject, with finished notes and guides counted.</figcaption></figure><figure class="phone" data-label="Notes" data-text="A block editor: headings, checklists, tables, photos, doodles and voice recordings."><img src="/assets/absencium/phone-editor.webp" alt="Note editor with the block toolbar. An illustration with invented content." width="440" height="850" loading="lazy" decoding="async"><figcaption><strong>Notes</strong> A block editor: headings, checklists, tables, photos, doodles and voice recordings.</figcaption></figure><figure class="phone" data-label="Note actions" data-text="Summarise, polish or quiz yourself, only when you press the button."><img src="/assets/absencium/phone-editor-ai.webp" alt="Note editor with the AI actions sheet. An illustration with invented content." width="440" height="850" loading="lazy" decoding="async"><figcaption><strong>Note actions</strong> Summarise, polish or quiz yourself, only when you press the button.</figcaption></figure><figure class="phone" data-label="Study" data-text="Timers, flashcards, grades and a countdown to each exam."><img src="/assets/absencium/phone-study.webp" alt="Study: focus timers and study tools. An illustration with invented content." width="440" height="850" loading="lazy" decoding="async"><figcaption><strong>Study</strong> Timers, flashcards, grades and a countdown to each exam.</figcaption></figure><figure class="phone" data-label="Exams" data-text="Every exam with a priority and the days that are left."><img src="/assets/absencium/phone-exams.webp" alt="Exam countdown cards with dates and priority. An illustration with invented content." width="440" height="850" loading="lazy" decoding="async"><figcaption><strong>Exams</strong> Every exam with a priority and the days that are left.</figcaption></figure><figure class="phone" data-label="AI chat" data-text="Bring your own key. Starter ideas come from your own timetable and notes."><img src="/assets/absencium/phone-ai.webp" alt="AI chat with starter suggestions. An illustration with invented content." width="440" height="850" loading="lazy" decoding="async"><figcaption><strong>AI chat</strong> Bring your own key. Starter ideas come from your own timetable and notes.</figcaption></figure><figure class="phone" data-label="Looks" data-text="Presets, Monet, Liquid Glass and your own colours."><img src="/assets/absencium/phone-appearance.webp" alt="Appearance: mode, colour and style options. An illustration with invented content." width="440" height="850" loading="lazy" decoding="async"><figcaption><strong>Looks</strong> Presets, Monet, Liquid Glass and your own colours.</figcaption></figure></div></div>
+          <div class="showcase-side">
+            <div class="showcase-chips" role="tablist" aria-label="Choose a screen" data-chips></div>
+            <div class="showcase-caption" aria-live="polite"><strong data-cap-title></strong><p data-cap-text></p></div>
+            <div class="showcase-controls"><button class="btn btn-secondary" type="button" data-showcase-toggle aria-pressed="false"><span>Pause</span></button><span class="showcase-bar" aria-hidden="true"><i data-bar></i></span></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -90,6 +98,29 @@
       <div class="wrap split">
         <div class="split-head"><h2 id="features">What it's for</h2></div>
         <div class="stack"><div class="entry"><h3>Attendance</h3><p>Mark lectures present, absent, excused, extra or bunked. See your percentage per subject, a bunk buffer, a month calendar, a timetable, holidays and exam days, and what-if planning.</p></div><div class="entry"><h3>Vault</h3><p>One folder per subject with a block editor for text, tables, photos, sketches and recordings, a syllabus tree, drafts, search across everything and a trash you can restore from.</p></div><div class="entry"><h3>Study tools</h3><p>Focus timer, stopwatch and breaks, flashcards, grades and GPA, a calendar with a to-do list, and exports to calendar, CSV and PDF.</p></div><div class="entry"><h3>Reminders</h3><p>Reminders before lectures and exams, or when your attendance slips under your goal. All off until you choose them.</p></div><div class="entry"><h3>AI, optional</h3><p>Off by default. Add your own provider and key to chat or to summarise, shorten, translate or quiz yourself from a note. Nothing is sent until you press an AI button.</p></div><div class="entry"><h3>Looks</h3><p>Light, dark and Monet colours, 24 presets or your own hex colours, Liquid Glass and other styles, and settings for corner radius, bottom bar and avatar.</p></div><div class="entry"><h3>Offline-first</h3><p>Core features work without a connection or an account. Your data stays on the phone and moves only when you make a backup.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="maths">
+      <div class="wrap split">
+        <div class="split-head">
+          <h2 id="maths">Try the maths</h2>
+          <p class="muted">The same sums the app does for every subject. Move the sliders; nothing here is saved or sent anywhere.</p>
+        </div>
+        <form class="calc" data-calc autocomplete="off">
+          <div class="calc-grid">
+            <label>Lectures held so far<input type="number" inputmode="numeric" min="1" max="500" value="40" data-in="held"></label>
+            <label>Lectures you attended<input type="number" inputmode="numeric" min="0" max="500" value="32" data-in="attended"></label>
+            <label class="calc-range">Your goal <output data-out="goal">75%</output><input type="range" min="50" max="95" step="1" value="75" data-in="goal"></label>
+            <label class="calc-range">If you skip the next <output data-out="skip">3 lectures</output><input type="range" min="0" max="15" step="1" value="3" data-in="skip"></label>
+          </div>
+          <div class="calc-result" aria-live="polite">
+            <div class="calc-now"><span class="calc-label">Now</span><strong data-res="now">80%</strong></div>
+            <div class="calc-after"><span class="calc-label">After skipping</span><strong data-res="after">74.4%</strong></div>
+            <div class="meter" aria-hidden="true"><i class="meter-fill" data-meter></i><i class="meter-after" data-meter-after></i><i class="meter-goal" data-meter-goal></i></div>
+            <p class="calc-verdict" data-res="verdict"></p>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -113,8 +144,10 @@
 
     <section class="section" aria-labelledby="install-app">
       <div class="wrap split">
-        <div class="split-head"><h2 id="install-app">Install Absencium</h2></div>
-        <ol class="steps">
+        <div class="split-head"><h2 id="install-app">Install Absencium</h2><p class="muted">The files below come straight from the latest GitHub release.</p></div>
+        <div>
+          <div class="apk-list" data-apk-list hidden></div>
+          <ol class="steps">
     <li>
       <h3>Download the APK</h3>
       <p>Open the project's Releases page on GitHub and download the APK for your phone. Almost every phone from the last several years needs the arm64-v8a file. Very old 32-bit phones need armeabi-v7a, and x86_64 is for emulators and some Chromebooks.</p>
@@ -128,6 +161,7 @@
       <p>Add the repository to <a href="https://github.com/ImranR98/Obtainium" target="_blank" rel="noopener noreferrer">Obtainium</a> and it will tell you when a new release is published. <a href="obtainium://add?url=https%3A%2F%2Fgithub.com%2Fskywa1ker404%2FAbsencium">Add Absencium to Obtainium</a> if it's installed.</p>
     </li>
   </ol>
+        </div>
       </div>
     </section>
 
@@ -149,6 +183,13 @@
         <button class="dialog-close" type="button" data-close aria-label="Close">×</button>
       </div>
       <div class="dialog-body" data-dialog-body></div>
+    </dialog>
+    <dialog class="dialog dialog-wide" id="changelog-dialog" aria-labelledby="changelog-title" data-repo="https://github.com/skywa1ker404/Absencium">
+      <div class="dialog-head">
+        <h2 id="changelog-title">Absencium changelog</h2>
+        <button class="dialog-close" type="button" data-close aria-label="Close">×</button>
+      </div>
+      <div class="dialog-body" data-changelog-body></div>
     </dialog>
     <div hidden data-app data-repo="skywa1ker404/Absencium"></div>
   </main>

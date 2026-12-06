@@ -91,7 +91,7 @@ for m in re.finditer(r"fetch\(\s*([`'\"])(.*?)\1", js, re.S):
 dangerous = []
 for m in re.finditer(r"\$\{([^}]+)\}", js):
     expr = m.group(1).strip()
-    if re.match(r"(escapeHTML|safeURL|formatBytes|formatDate|encodeURIComponent)\(|obtainium$|`|state\.apks\.length|\w+\.length|message$|repoURL$|apks$|a\.variant|notes$|list\.length|releases\.length|cached|slim|repo\}|repo$|THEME|next$|\(size( / 1024( \*\* 2)?)?\)\.toFixed\(1\)|r\.prerelease \? |shown$|state\.apks\s", expr) or expr in ("obtainium", "message", "repoURL", "key", "res.status", "size", "(a.name)"):
+    if re.match(r"(escapeHTML|safeURL|formatBytes|formatDate|encodeURIComponent)\(|obtainium$|`|state\.apks\.length|\w+\.length|message$|repoURL$|apks$|a\.variant|notes$|list\.length|releases\.length|cached|slim|repo\}|repo$|THEME|next$|\(size( / 1024( \*\* 2)?)?\)\.toFixed\(1\)|r\.prerelease \? |shown$|state\.apks\s|renderNotes\(|inline\(|state\.apks\.map\(apkRow\)|recommended\(a\.variant\) \? |state\.failed \? |i === 0 \? |Math\.round\(goal|goal \* 100$|\(?-?\w+ \* [\d.]+\)\.toFixed|shown\[key\]\.toFixed|to\.toFixed|max > 0 \? Math\.min|\w+ === 1 \? \"\" : \"s\"$|(after|buffer|need|now|pct|skip|k|left|label)$", expr) or expr in ("obtainium", "message", "repoURL", "key", "res.status", "size", "(a.name)"):
         continue
     dangerous.append(expr)
 check(not dangerous, f"script.js: review unescaped interpolations -> {sorted(set(dangerous))}")
@@ -103,8 +103,8 @@ for p in data:
     for k in ("website", "playStore", "appStore"):
         if p.get(k): check(p[k].startswith("https://"), f"projects.json: {k} must be https")
     check((ROOT / p["icon"]).exists(), f"projects.json: icon missing {p['icon']}")
-    for s_ in p.get("screenshots", []):
-        check(str(s_).startswith(("https://", "assets/")), f"projects.json: screenshot path {s_}")
+    for s_ in p.get("showcase", []):
+        check(str(s_.get("image", "")).startswith(("https://", "assets/")), f"projects.json: showcase path {s_.get('image')}")
 
 print(f"{len(pages)} pages checked, {passes} checks passed, {len(fails)} failed")
 for f_ in fails: print("FAIL", f_)

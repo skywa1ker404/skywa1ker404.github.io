@@ -12,18 +12,6 @@
     "repo": "skywa1ker404/Absencium",
     "icon": "assets/absencium-icon.png",
     "banner": "",
-    "screenshots": [
-      "assets/absencium/phone-home.webp",
-      "assets/absencium/phone-attendance.webp",
-      "assets/absencium/phone-timetable.webp",
-      "assets/absencium/phone-vault.webp",
-      "assets/absencium/phone-editor.webp",
-      "assets/absencium/phone-editor-ai.webp",
-      "assets/absencium/phone-study.webp",
-      "assets/absencium/phone-exams.webp",
-      "assets/absencium/phone-ai.webp",
-      "assets/absencium/phone-appearance.webp"
-    ],
     "website": "",
     "playStore": "",
     "appStore": "",
@@ -95,18 +83,6 @@
     ],
     "blurb": "an organiser for students who miss class: notes, attendance and deadlines in one place, built to work offline.",
     "ogImage": "/assets/absencium/og.png",
-    "screenshotAlts": [
-      "Home: attendance percentage with a bunk buffer, absences without notes, next lecture. An illustration with invented content.",
-      "Attendance: month calendar and subject progress bars with a goal marker. An illustration with invented content.",
-      "Timetable: lectures for one day, with a copy-day option. An illustration with invented content.",
-      "Vault: one folder per subject with note counts. An illustration with invented content.",
-      "Note editor with the block toolbar. An illustration with invented content.",
-      "Note editor with the AI actions sheet. An illustration with invented content.",
-      "Study: focus timers and study tools. An illustration with invented content.",
-      "Exam countdown cards with dates and priority. An illustration with invented content.",
-      "AI chat with starter suggestions. An illustration with invented content.",
-      "Appearance: mode, colour and style options. An illustration with invented content."
-    ],
     "tour": [
       {
         "image": "assets/absencium/feature-attendance.png",
@@ -151,6 +127,69 @@
       "width": 1400,
       "height": 560
     },
-    "apkNote": "Almost every phone from the last several years needs the arm64-v8a file. Very old 32-bit phones need armeabi-v7a, and x86_64 is for emulators and some Chromebooks."
+    "apkNote": "Almost every phone from the last several years needs the arm64-v8a file. Very old 32-bit phones need armeabi-v7a, and x86_64 is for emulators and some Chromebooks.",
+    "showcase": [
+      {
+        "image": "assets/absencium/phone-home.webp",
+        "label": "Home",
+        "text": "Your percentage, the bunk buffer, absences without notes and what is next.",
+        "alt": "Home: attendance percentage with a bunk buffer, absences without notes, next lecture. An illustration with invented content."
+      },
+      {
+        "image": "assets/absencium/phone-attendance.webp",
+        "label": "Attendance",
+        "text": "A month calendar and a progress bar for every subject, with your goal marked.",
+        "alt": "Attendance: month calendar and subject progress bars with a goal marker. An illustration with invented content."
+      },
+      {
+        "image": "assets/absencium/phone-timetable.webp",
+        "label": "Timetable",
+        "text": "Weekly lectures with room, teacher and type, searchable and copyable between days.",
+        "alt": "Timetable: lectures for one day, with a copy-day option. An illustration with invented content."
+      },
+      {
+        "image": "assets/absencium/phone-vault.webp",
+        "label": "Vault",
+        "text": "One folder per subject, with finished notes and guides counted.",
+        "alt": "Vault: one folder per subject with note counts. An illustration with invented content."
+      },
+      {
+        "image": "assets/absencium/phone-editor.webp",
+        "label": "Notes",
+        "text": "A block editor: headings, checklists, tables, photos, doodles and voice recordings.",
+        "alt": "Note editor with the block toolbar. An illustration with invented content."
+      },
+      {
+        "image": "assets/absencium/phone-editor-ai.webp",
+        "label": "Note actions",
+        "text": "Summarise, polish or quiz yourself, only when you press the button.",
+        "alt": "Note editor with the AI actions sheet. An illustration with invented content."
+      },
+      {
+        "image": "assets/absencium/phone-study.webp",
+        "label": "Study",
+        "text": "Timers, flashcards, grades and a countdown to each exam.",
+        "alt": "Study: focus timers and study tools. An illustration with invented content."
+      },
+      {
+        "image": "assets/absencium/phone-exams.webp",
+        "label": "Exams",
+        "text": "Every exam with a priority and the days that are left.",
+        "alt": "Exam countdown cards with dates and priority. An illustration with invented content."
+      },
+      {
+        "image": "assets/absencium/phone-ai.webp",
+        "label": "AI chat",
+        "text": "Bring your own key. Starter ideas come from your own timetable and notes.",
+        "alt": "AI chat with starter suggestions. An illustration with invented content."
+      },
+      {
+        "image": "assets/absencium/phone-appearance.webp",
+        "label": "Looks",
+        "text": "Presets, Monet, Liquid Glass and your own colours.",
+        "alt": "Appearance: mode, colour and style options. An illustration with invented content."
+      }
+    ],
+    "demo": "bunk"
   }
 ]

@@ -95,7 +95,7 @@ const NAV = [
   { href: "/support/", label: "Support", icon: I.heart, match: (p) => p === "/support/" },
 ];
 
-const THEME_BOOT = `(function(){try{var t=localStorage.getItem("site-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}})()`;
+const THEME_BOOT = `(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("site-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}})()`;
 
 function shell({ path, title, description, body, jsonld, noindex = false, ogType = "website", ogImage = "/assets/og.png" }) {
   const url = SITE + path;
@@ -210,6 +210,58 @@ function installSteps(p) {
   </ol>`;
 }
 
+/* Phone showcase: every screen is a real <figure> in the page, so without JavaScript they sit in a scrolling row.
+   script.js turns them into one phone that changes screen, with chips, a caption, swipe, arrow keys and a pause button. */
+function showcaseSection(p, { id, heading, intro = "" }) {
+  const items = Array.isArray(p.showcase) ? p.showcase : [];
+  if (!items.length) return "";
+  const phones = items
+    .map(
+      (it, i) => `<figure class="phone" data-label="${esc(it.label)}" data-text="${esc(it.text)}"><img src="/${esc(it.image)}" alt="${esc(it.alt)}" width="440" height="850" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><figcaption><strong>${esc(it.label)}</strong> ${esc(it.text)}</figcaption></figure>`
+    )
+    .join("");
+  return `<section class="section section-tight showcase-section" aria-labelledby="${id}">
+      <div class="wrap">
+        <h2 id="${id}">${esc(heading)}</h2>
+        <p class="muted shots-note">${intro || "Illustrations with invented subjects and notes, not screenshots."}</p>
+        <div class="showcase" data-showcase aria-label="Screens of ${esc(p.name)}">
+          <div class="showcase-stage"><div class="phones">${phones}</div></div>
+          <div class="showcase-side">
+            <div class="showcase-chips" role="tablist" aria-label="Choose a screen" data-chips></div>
+            <div class="showcase-caption" aria-live="polite"><strong data-cap-title></strong><p data-cap-text></p></div>
+            <div class="showcase-controls"><button class="btn btn-secondary" type="button" data-showcase-toggle aria-pressed="false"><span>Pause</span></button><span class="showcase-bar" aria-hidden="true"><i data-bar></i></span></div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+}
+
+/* A small calculator that uses the same sums the app shows for a subject. Nothing is stored or sent. */
+function mathsSection() {
+  return `<section class="section" aria-labelledby="maths">
+      <div class="wrap split">
+        <div class="split-head">
+          <h2 id="maths">Try the maths</h2>
+          <p class="muted">The same sums the app does for every subject. Move the sliders; nothing here is saved or sent anywhere.</p>
+        </div>
+        <form class="calc" data-calc autocomplete="off">
+          <div class="calc-grid">
+            <label>Lectures held so far<input type="number" inputmode="numeric" min="1" max="500" value="40" data-in="held"></label>
+            <label>Lectures you attended<input type="number" inputmode="numeric" min="0" max="500" value="32" data-in="attended"></label>
+            <label class="calc-range">Your goal <output data-out="goal">75%</output><input type="range" min="50" max="95" step="1" value="75" data-in="goal"></label>
+            <label class="calc-range">If you skip the next <output data-out="skip">3 lectures</output><input type="range" min="0" max="15" step="1" value="3" data-in="skip"></label>
+          </div>
+          <div class="calc-result" aria-live="polite">
+            <div class="calc-now"><span class="calc-label">Now</span><strong data-res="now">80%</strong></div>
+            <div class="calc-after"><span class="calc-label">After skipping</span><strong data-res="after">74.4%</strong></div>
+            <div class="meter" aria-hidden="true"><i class="meter-fill" data-meter></i><i class="meter-after" data-meter-after></i><i class="meter-goal" data-meter-goal></i></div>
+            <p class="calc-verdict" data-res="verdict"></p>
+          </div>
+        </form>
+      </div>
+    </section>`;
+}
+
 function projectRow(p) {
   const search = [p.name, p.tagline, p.description, p.category, p.status, ...(p.platforms || [])].join(" ").toLowerCase();
   return `<li class="row" data-search="${esc(search)}">
@@ -243,6 +295,8 @@ function homePage() {
       </div>
       ${contours()}
     </section>
+
+    ${showcaseSection(featured, { id: "see-it", heading: `${featured.name}, screen by screen` })}
 
     <section class="section" aria-labelledby="building">
       <div class="wrap">
@@ -342,17 +396,9 @@ function appPage(p) {
   const block = (items) =>
     items.map((it) => `<div class="entry"><h3>${esc(it.title)}</h3><p>${esc(it.content)}</p></div>`).join("");
   // Pictures are illustrations with invented content (see data/projects.json), so every block that shows them says so.
-  const shots = list(p.screenshots);
-  const shotAlts = list(p.screenshotAlts);
   const tour = list(p.tour);
   const fig = (it) => `<figure><img src="/${esc(it.image)}" alt="${esc(it.alt)}" width="${Number(it.width)}" height="${Number(it.height)}" loading="lazy" decoding="async"></figure>`;
-  const shotsSection = shots.length ? `<section class="section section-tight" aria-labelledby="look-inside">
-      <div class="wrap">
-        <h2 id="look-inside">A look inside</h2>
-        <p class="muted shots-note">Illustrations with invented subjects and notes, not screenshots.</p>
-        <ul class="shots" tabindex="0" aria-label="Screens of ${esc(p.name)}">${shots.map((src, i) => `<li><img src="/${esc(src)}" alt="${esc(shotAlts[i] || p.name + " screen")}" width="220" height="425" loading="lazy" decoding="async"></li>`).join("")}</ul>
-      </div>
-    </section>` : "";
+  const shotsSection = showcaseSection(p, { id: "look-inside", heading: "A look inside" });
   const tourSection = tour.length ? `<section class="section" aria-labelledby="tour">
       <div class="wrap">
         <h2 id="tour">Feature tour</h2>
@@ -371,6 +417,7 @@ function appPage(p) {
             <p class="lede">${esc(p.tagline || "")}</p>
             <div class="actions">
               <a class="btn btn-primary" href="${repoURL}/releases" target="_blank" rel="noopener noreferrer" data-download>${I.download}<span>Get the app</span></a>
+              <button class="btn btn-secondary" type="button" data-changelog><span>Changelog</span></button>
               ${extBtn(repoURL, "Source", "btn btn-secondary", I.code)}
             </div>
           </div>
@@ -404,6 +451,8 @@ function appPage(p) {
       </div>
     </section>` : ""}
 
+    ${p.demo === "bunk" ? mathsSection() : ""}
+
     ${tourSection}
 
     ${list(p.dataSafety).length ? `<section class="section" aria-labelledby="safety">
@@ -419,8 +468,11 @@ function appPage(p) {
 
     <section class="section" aria-labelledby="install-app">
       <div class="wrap split">
-        <div class="split-head"><h2 id="install-app">Install ${esc(p.name)}</h2></div>
-        ${installSteps(p)}
+        <div class="split-head"><h2 id="install-app">Install ${esc(p.name)}</h2><p class="muted">The files below come straight from the latest GitHub release.</p></div>
+        <div>
+          <div class="apk-list" data-apk-list hidden></div>
+          ${installSteps(p)}
+        </div>
       </div>
     </section>
 
@@ -444,6 +496,13 @@ function appPage(p) {
         <button class="dialog-close" type="button" data-close aria-label="Close">×</button>
       </div>
       <div class="dialog-body" data-dialog-body></div>
+    </dialog>
+    <dialog class="dialog dialog-wide" id="changelog-dialog" aria-labelledby="changelog-title" data-repo="${esc(repoURL)}">
+      <div class="dialog-head">
+        <h2 id="changelog-title">${esc(p.name)} changelog</h2>
+        <button class="dialog-close" type="button" data-close aria-label="Close">×</button>
+      </div>
+      <div class="dialog-body" data-changelog-body></div>
     </dialog>
     <div hidden data-app data-repo="${esc(repo)}"></div>`;
 
