@@ -82,7 +82,8 @@ function contours() {
     out += `<path d="${line}" fill="none" stroke="var(--text)" stroke-opacity="${o}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
   }
   return `<svg class="hero-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-    <circle class="sun" cx="430" cy="66" r="44" fill="var(--text)"/>
+    <circle class="sun sun-wide" cx="430" cy="66" r="44" fill="var(--text)"/>
+    <circle class="sun sun-narrow" cx="720" cy="62" r="62" fill="var(--text)"/>
     ${out}
   </svg>`;
 }

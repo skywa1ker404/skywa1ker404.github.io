@@ -264,6 +264,8 @@ main p a:hover, .steps a:hover, .prose a:hover { text-decoration-thickness: 2px;
 
 .hero { position: relative; overflow: hidden; padding-top: clamp(1.5rem, 5vw, 4rem); }
 .hero-grid { position: relative; z-index: 2; display: grid; gap: 2.5rem; align-items: center; }
+.sun-narrow { display: none; }
+@media (max-width: 899px) { .sun-narrow { display: inline; } }
 .hero-art { position: relative; z-index: 1; width: 100%; height: clamp(130px, 21vw, 300px); margin-top: 1rem; }
 @media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 3rem; } }
 .hero h1 { max-width: 9ch; font-size: clamp(3.1rem, 9.6vw, 7.4rem); }
@@ -634,6 +636,7 @@ main p a:hover, .steps a:hover, .prose a:hover { text-decoration-thickness: 2px;
 /* ------------------------------------------------- small screens */
 
 @media (max-width: 899px) {
+  .sun-wide { display: none; }
   .hero h1 { font-size: clamp(3.1rem, 14vw, 5rem); max-width: none; }
   .hero .actions { display: grid; grid-template-columns: 1fr; margin-top: 1.5rem; }
   .hero .actions .btn { width: 100%; }
@@ -641,7 +644,7 @@ main p a:hover, .steps a:hover, .prose a:hover { text-decoration-thickness: 2px;
   /* Only the top of the phone shows, as if it were rising over the horizon. */
   .hero-stage { width: min(100%, 21rem); max-height: 25rem; overflow: hidden; margin-bottom: 0; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
   .hero-stage img { -webkit-mask-image: none; mask-image: none; }
-  .hero-art { margin-top: 0; height: clamp(150px, 40vw, 200px); }
+  .hero-art { margin-top: 0; height: clamp(170px, 48vw, 230px); }
   .mosaic .block { padding: 1.4rem 1.4rem 1.5rem; }
   .mosaic .block h3 { font-size: 1.7rem; }
   .section { padding-block: 3.25rem; }
