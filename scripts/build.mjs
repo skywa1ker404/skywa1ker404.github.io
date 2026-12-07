@@ -20,7 +20,7 @@ const GITHUB = "https://github.com/skywa1ker404";
 const CHAI = "https://www.buymeachai.in/skywa1ker404";
 // Fixed (not the build date) so rebuilds are deterministic; script.js shows the current year.
 const YEAR = 2026;
-const PRIVACY_UPDATED = "October 21, 2026";
+const PRIVACY_UPDATED = "December 7, 2026";
 
 const projects = JSON.parse(readFileSync(join(ROOT, "data/projects.json"), "utf8"));
 
@@ -252,7 +252,7 @@ function homePage() {
   const body = `
     <section class="hero">
       <div class="wrap hero-copy">
-        <h1>Android apps, built in the&nbsp;open.</h1>
+        <h1>Small Android apps, made by one&nbsp;student.</h1>
         <p class="lede">I'm Skywa1ker404. I make small apps and publish the source. The first is ${esc(featured.name)}, ${esc(featured.blurb || featured.tagline)}</p>
         <div class="actions">
           <a class="btn btn-primary" href="/apps/${encodeURIComponent(featured.slug)}/"><span>See ${esc(featured.name)}</span></a>
@@ -332,7 +332,7 @@ function appsPage() {
     <section class="page-head">
       <div class="wrap">
         <h1>Apps</h1>
-        <p class="lede">Every project here has its source on GitHub. Open one to see what it does, what it stores, and where to download it.</p>
+        <p class="lede">What I've made so far. Each one has its source on GitHub.</p>
       </div>
     </section>
     <section class="section section-tight">
@@ -340,7 +340,7 @@ function appsPage() {
         ${showSearch ? `<div class="search"><label for="project-search">Search projects</label><input id="project-search" type="search" data-project-search autocomplete="off"><p class="muted" data-result-count aria-live="polite"></p></div>` : ""}
         <ul class="rows" data-project-list>${projects.map(projectRow).join("")}</ul>
         ${showSearch ? `<p class="empty" data-empty hidden>No projects match that search.</p>` : ""}
-        <p class="muted note">${projects.length === 1 ? "That's the only project so far. New ones are listed here when they're published." : "New projects are listed here when they're published."}</p>
+        <p class="muted note">${projects.length === 1 ? "That's the only one so far." : "New projects are listed here when they're published."}</p>
       </div>
     </section>`;
   return shell({
@@ -479,41 +479,35 @@ function aboutPage() {
   const body = `
     <section class="page-head">
       <div class="wrap">
-        <h1>One person, small apps, public&nbsp;source.</h1>
-        <p class="lede">${esc(NAME)} is where I publish what I build, so you can see how each project works before you install it.</p>
+        <h1>Hi, I'm skywa1ker404.</h1>
+        <p class="lede">I'm a student. I make small Android apps for problems I run into myself, and I publish the code so you can see what an app does before you install it.</p>
       </div>
     </section>
     <section class="section section-tight">
       <div class="wrap split">
-        <div class="split-head"><h2>What you'll find here</h2></div>
-        <p class="prose-lede">Each project has its own page: what it's for, what it stores, its licence, and links to the source and the latest release.</p>
+        <div class="split-head"><h2>Why I build</h2></div>
+        <p class="prose-lede">Absencium started because I kept losing track of how many lectures I could still skip, and of where the notes from the day I was away had gone. I wanted one app for that, with no account and no ads.</p>
       </div>
     </section>
     <section class="section">
       <div class="wrap split">
-        <div class="split-head"><h2>Open source first</h2></div>
-        <p class="prose-lede">The repository is the authority on code, licence terms, issues and release history. When this site and a repository disagree, trust the repository.</p>
+        <div class="split-head"><h2>How it's made</h2></div>
+        <p class="prose-lede">I decide what the apps do and how they look, and I use AI tools to help write the code. It's a spare-time project, so the apps are young. Keep a backup of anything that matters.</p>
       </div>
     </section>
     <section class="section">
       <div class="wrap split">
-        <div class="split-head"><h2>Downloads</h2></div>
-        <p class="prose-lede">Download buttons point at published GitHub releases. A project that is still in development may not have an APK yet, and its page will say so.</p>
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap split">
-        <div class="split-head"><h2>Get in touch</h2></div>
+        <div class="split-head"><h2>Say hello</h2></div>
         <div>
-          <p class="prose-lede">The best place for questions and bug reports is the issue tracker of the project they're about.</p>
-          <div class="actions">${extBtn(GITHUB, "Visit GitHub", "btn btn-primary", I.code)}</div>
+          <p class="prose-lede">Questions and bug reports are best as an issue on the app's GitHub page. Please leave out private academic records and API keys.</p>
+          <div class="actions">${extBtn(GITHUB, "GitHub", "btn btn-primary", I.code)}</div>
         </div>
       </div>
     </section>`;
   return shell({
     path: "/about/",
     title: "About",
-    description: `About ${NAME}: a home for small open-source Android apps, with the source and releases for each one.`,
+    description: `About ${NAME}: a student who makes small Android apps and publishes the source, starting with Absencium.`,
     body,
   });
 }
@@ -522,8 +516,8 @@ function supportPage() {
   const body = `
     <section class="page-head">
       <div class="wrap">
-        <h1>Help keep it going.</h1>
-        <p class="lede">These projects are made independently and are free to use. Support is appreciated and never required.</p>
+        <h1>If it helped you.</h1>
+        <p class="lede">The apps are free and stay free. If one saved you time, you can buy me a chai. A bug report or a star on GitHub helps just as much.</p>
       </div>
     </section>
     <section class="section section-tight">
@@ -531,12 +525,12 @@ function supportPage() {
         <ul class="rows rows-plain">
           <li class="row-static">
             <span class="row-glyph">${I.cup}</span>
-            <div class="row-main"><h2 class="row-title">Buy me a chai</h2><p class="row-text">Pay through Buy Me a Chai. You'll leave this site to complete the payment.</p></div>
+            <div class="row-main"><h2 class="row-title">Buy me a chai</h2><p class="row-text">You'll leave this site to pay on Buy Me a Chai.</p></div>
             ${extBtn(CHAI, "Buy a chai", "btn btn-primary")}
           </li>
           <li class="row-static">
             <span class="row-glyph">${I.star}</span>
-            <div class="row-main"><h2 class="row-title">Support for free</h2><p class="row-text">Try the apps, report bugs, share feedback, or star a project so other people find it.</p></div>
+            <div class="row-main"><h2 class="row-title">Tell me what's broken</h2><p class="row-text">Report a bug, or star the project so other students can find it.</p></div>
             ${extBtn(GITHUB, "Open GitHub", "btn btn-secondary")}
           </li>
         </ul>
@@ -545,7 +539,7 @@ function supportPage() {
   return shell({
     path: "/support/",
     title: "Support",
-    description: "Support independent open-source Android apps by Skywa1ker404: buy a chai, or help for free by reporting bugs and starring projects.",
+    description: "The apps are free. If one saved you time, you can buy me a chai, report a bug or star the project on GitHub.",
     body,
   });
 }
@@ -561,16 +555,14 @@ function privacyPage() {
     </section>
     <section class="section section-tight">
       <div class="wrap prose">
-        ${h("About this website", `<p>${esc(NAME)} is a static website that presents software projects and links to their repositories, releases, and support pages. It has no visitor accounts and no contact form.</p>`)}
-        ${h("What is stored in your browser", `<p>Your chosen light or dark theme is saved in your browser's local storage under the key <code>site-theme</code>, so the site can remember it. App pages also keep a short-lived copy of GitHub's release response in session storage (key prefix <code>releases:</code>) for about ten minutes, which avoids repeated requests and GitHub's rate limits. Session storage is cleared when you close the tab. If storage is unavailable, the site works without either.</p>`)}
-        ${h("GitHub release information", `<p>App pages request public release information from the GitHub API to show version names, release notes, APK filenames, download links, and file sizes. Your browser connects to GitHub to make that request, and GitHub may process technical request data under its own policies.</p>`)}
+        <p class="prose-lede">This site has no accounts, no forms, no analytics and no ads.</p>
+        ${h("What it stores in your browser", `<p>Your light or dark choice is saved in your browser's local storage (key <code>site-theme</code>). App pages also keep GitHub's release list in session storage for about ten minutes, so they don't ask again on every page. Session storage is cleared when you close the tab. The site works without either.</p>`)}
+        ${h("GitHub", `<p>App pages ask GitHub's public API for version names, release notes, file names, sizes and download links. Your browser connects to GitHub to do that, and GitHub processes the request under its own policy: ${ext("https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "GitHub Privacy Statement")}.</p>`)}
         ${h("Fonts", `<p>The fonts (Bricolage Grotesque and Atkinson Hyperlegible Next) are served from this site. Your browser makes no request to a font provider.</p>`)}
-        ${h("Hosting providers", `<p>This website may be hosted by GitHub Pages, Cloudflare Pages, or both. Hosting and security providers may process technical information such as IP addresses, request metadata, and security logs. Their own policies govern that processing.</p><p>${ext("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "GitHub Privacy Statement")}</p><p>${ext("https://www.cloudflare.com/privacypolicy/", "Cloudflare Privacy Policy")}</p>`)}
-        ${h("External links", `<p>Links to GitHub, Buy Me a Chai, Obtainium, app stores, or other services take you to third-party sites. Those services process information under their own policies, which this website doesn't control.</p>`)}
-        ${h("Analytics and advertising", `<p>This website doesn't add analytics or advertising trackers. Hosting providers and external services may still process technical data independently. If analytics, embeds, or tracking tools are added, this policy will be updated first.</p>`)}
-        ${h("App data safety", `<p>Data-safety descriptions on project pages are developer-provided summaries, not independent audits or official app-store declarations. Check the source repository, the current release, its permissions, and any store disclosure before relying on them.</p>`)}
-        ${h("Changes", `<p>This policy may change when the site's features or data practices change. The date above is updated when it does.</p>`)}
-        ${h("Contact", `<p>For questions about this site, use the ${ext(GITHUB, "public GitHub profile")}.</p>`)}
+        ${h("Hosting", `<p>This website may be hosted by GitHub Pages, Cloudflare Pages, or both. Hosting providers can see technical data such as your IP address and request logs, under their own policies: ${ext("https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "GitHub")}, ${ext("https://www.cloudflare.com/privacypolicy/", "Cloudflare")}.</p>`)}
+        ${h("Links to other sites", `<p>GitHub, Buy Me a Chai and Obtainium are other people's sites with their own policies.</p>`)}
+        ${h("The notes on app pages", `<p>The privacy notes on an app page are my own summary, not an independent audit. The source code and the release notes are the authority.</p>`)}
+        ${h("Changes and contact", `<p>If this page changes, the date above changes. Questions: my ${ext(GITHUB, "GitHub profile")}.</p>`)}
       </div>
     </section>`;
   return shell({
