@@ -86,7 +86,7 @@ for name in ("script.js", "data/projects.json", "scripts/build.mjs"):
     for i, line in enumerate((ROOT / name).read_text().splitlines(), 1):
         check(not secret.search(line), f"{name}:{i}: possible secret -> {line.strip()[:80]}")
 for m in re.finditer(r"fetch\(\s*([`'\"])(.*?)\1", js, re.S):
-    check(m.group(2).startswith("https://"), f"script.js: fetch() URL is not absolute https -> {m.group(2)[:60]}")
+    check(m.group(2).startswith(("https://", "/releases/")), f"script.js: fetch() URL is neither absolute https nor the site's own /releases/ -> {m.group(2)[:60]}")
 # every ${...} interpolated into innerHTML templates must pass through escapeHTML / safeURL / formatters
 dangerous = []
 for m in re.finditer(r"\$\{([^}]+)\}", js):

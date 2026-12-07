@@ -89,7 +89,7 @@
     assets: (r.assets || []).map((a) => ({ name: a.name, size: a.size, browser_download_url: a.browser_download_url })),
   });
 
-  async function fetchReleases(repo) {
+  async function fetchReleases(repo, slug) {
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error("Invalid repository name");
     const key = `releases2:${repo}`;
 
@@ -98,6 +98,19 @@
       if (cached && Date.now() - cached.t < CACHE_TTL) return cached.d;
     } catch {
       /* No usable cache. */
+    }
+
+    /* The site saves the release list itself (scripts/fetch-releases.mjs), so most visits never need GitHub's API. */
+    if (slug) {
+      try {
+        const saved = await fetch(`/releases/${encodeURIComponent(slug)}.json`, { cache: "no-cache" });
+        if (saved.ok) {
+          const list = await saved.json();
+          if (Array.isArray(list)) return list;
+        }
+      } catch {
+        /* Fall back to GitHub below. */
+      }
     }
 
     const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=10`, {
@@ -218,7 +231,7 @@
     const list = $("[data-release-list]");
 
     try {
-      state.ready = fetchReleases(repo);
+      state.ready = fetchReleases(repo, holder.dataset.slug);
       const releases = await state.ready;
       const latest = releases[0];
 

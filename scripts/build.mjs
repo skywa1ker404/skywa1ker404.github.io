@@ -450,7 +450,7 @@ function appPage(p) {
       </div>
       <div class="dialog-body" data-changelog-body></div>
     </dialog>
-    <div hidden data-app data-repo="${esc(repo)}"></div>`;
+    <div hidden data-app data-repo="${esc(repo)}" data-slug="${esc(p.slug)}"></div>`;
 
   return shell({
     path,
