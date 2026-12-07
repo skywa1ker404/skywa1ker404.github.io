@@ -60,6 +60,33 @@ const I = {
 
 const mark = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 22.5h24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9.5 22.5a6.5 6.5 0 0 1 13 0Z" fill="currentColor"/></svg>`;
 
+/* ------------------------------------------------------------- hero artwork */
+
+/** Layered contour ridges, back to front. Each ridge is filled with the page
+ *  background so the sun, drawn first, rises from behind them. */
+function contours() {
+  const W = 1440, H = 300, N = 8;
+  let out = "";
+  for (let i = 0; i < N; i++) {
+    const base = 74 + i * 24;
+    const a1 = 20 + i * 2.6, a2 = 7 + i * 0.9;
+    const f1 = 210 + i * 14, f2 = 79 + i * 6;
+    let line = "";
+    for (let x = 0; x <= W; x += 16) {
+      const y = base + a1 * Math.sin(x / f1 + i * 1.37) + a2 * Math.sin(x / f2 + i * 2.11);
+      line += `${x === 0 ? "M" : "L"}${x} ${y.toFixed(1)}`;
+    }
+    const o = (0.16 + i * 0.075).toFixed(2);
+    // Fill and stroke are separate paths so the closing edges are never stroked.
+    out += `<path d="${line}L${W} ${H}L0 ${H}Z" fill="var(--bg)"/>`;
+    out += `<path d="${line}" fill="none" stroke="var(--text)" stroke-opacity="${o}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+  }
+  return `<svg class="hero-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <circle class="sun" cx="430" cy="66" r="44" fill="var(--text)"/>
+    ${out}
+  </svg>`;
+}
+
 /* --------------------------------------------------------------- page shell */
 
 const NAV = [
@@ -89,8 +116,8 @@ function shell({ path, title, description, body, jsonld, noindex = false, ogType
   <meta name="description" content="${esc(description)}">
   ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1612">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F8F6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1B13">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#E8EDE3">
   <meta property="og:site_name" content="${esc(NAME)}">
   <meta property="og:type" content="${ogType}">
   <meta property="og:title" content="${esc(fullTitle)}">
@@ -240,6 +267,7 @@ function homePage() {
           ${phone ? `<img src="/${esc(phone.image)}" alt="${esc(phone.alt)}" width="880" height="1700" decoding="async" fetchpriority="high">` : ""}
         </div>
       </div>
+      ${contours()}
     </section>
 
     ${features.length ? `<section class="section" aria-labelledby="does">

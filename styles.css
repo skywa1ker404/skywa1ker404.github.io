@@ -1,6 +1,6 @@
 /* Skywa1ker404's Studio
-   A cool white page with the colours of a timetable: olive, powder blue,
-   blush, butter and lilac blocks. Ink is the icon's deep forest.
+   Colours come from the Absencium icon: deep forest and parchment, with
+   sage, mist, clay and butter blocks like lectures on a timetable.
    Left aligned throughout. The only motion that runs by itself is the
    hero blocks filling in once, on load. */
 
@@ -22,22 +22,23 @@
 :root {
   color-scheme: light dark;
 
-  --bg: #f6f8f6;
-  --text: #14291f;
-  --muted: #455a4e;
-  --line: rgba(20, 41, 31, 0.16);
-  --line-strong: rgba(20, 41, 31, 0.55);
-  --hover: rgba(20, 41, 31, 0.07);
-  --cta-bg: #14291f;
-  --cta-fg: #f6f8f6;
-  --cta-hover: #24402f;
-  --focus: #1f5a3a;
+  --bg: #e8ede3;
+  --text: #14261a;
+  --muted: #43564a;
+  --line: rgba(20, 38, 26, 0.18);
+  --line-strong: rgba(20, 38, 26, 0.55);
+  --hover: rgba(20, 38, 26, 0.07);
+  --cta-bg: #17291d;
+  --cta-fg: #eddcbc;
+  --cta-hover: #264231;
+  --focus: #2f5b3c;
+  --forest: #17291d;
 
-  --olive: #dde6a9;
-  --powder: #c4dfe8;
-  --blush: #f5cbc5;
-  --butter: #f6e7a4;
-  --lilac: #d9d0f2;
+  --olive: #cddcb4;
+  --powder: #bdd3cb;
+  --blush: #ecc9b0;
+  --butter: #efe0a2;
+  --lilac: #eddcbc;
 
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -52,39 +53,39 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1612;
-    --text: #e9f0e6;
-    --muted: #a6b6ab;
-    --line: rgba(233, 240, 230, 0.16);
-    --line-strong: rgba(233, 240, 230, 0.55);
-    --hover: rgba(233, 240, 230, 0.08);
-    --cta-bg: #e9f0e6;
-    --cta-fg: #0f1612;
-    --cta-hover: #ffffff;
-    --focus: #e9f0e6;
-    --olive: #353d20;
-    --powder: #1e3441;
-    --blush: #46292b;
-    --butter: #3f371a;
-    --lilac: #302b4b;
+    --bg: #0f1b13;
+    --text: #eddcbc;
+    --muted: #a8b5a3;
+    --line: rgba(237, 221, 188, 0.16);
+    --line-strong: rgba(237, 221, 188, 0.5);
+    --hover: rgba(237, 221, 188, 0.07);
+    --cta-bg: #eddcbc;
+    --cta-fg: #0f1b13;
+    --cta-hover: #f8edd2;
+    --focus: #eddcbc;
+    --olive: #2a3a22;
+    --powder: #1c3731;
+    --blush: #3d2c20;
+    --butter: #3b351b;
+    --lilac: #302c1f;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f1612;
-  --text: #e9f0e6;
-  --muted: #a6b6ab;
-  --line: rgba(233, 240, 230, 0.16);
-  --line-strong: rgba(233, 240, 230, 0.55);
-  --hover: rgba(233, 240, 230, 0.08);
-  --cta-bg: #e9f0e6;
-  --cta-fg: #0f1612;
-  --cta-hover: #ffffff;
-  --focus: #e9f0e6;
-  --olive: #353d20;
-  --powder: #1e3441;
-  --blush: #46292b;
-  --butter: #3f371a;
-  --lilac: #302b4b;
+  --bg: #0f1b13;
+  --text: #eddcbc;
+  --muted: #a8b5a3;
+  --line: rgba(237, 221, 188, 0.16);
+  --line-strong: rgba(237, 221, 188, 0.5);
+  --hover: rgba(237, 221, 188, 0.07);
+  --cta-bg: #eddcbc;
+  --cta-fg: #0f1b13;
+  --cta-hover: #f8edd2;
+  --focus: #eddcbc;
+  --olive: #2a3a22;
+  --powder: #1c3731;
+  --blush: #3d2c20;
+  --butter: #3b351b;
+  --lilac: #302c1f;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -261,8 +262,9 @@ main p a:hover, .steps a:hover, .prose a:hover { text-decoration-thickness: 2px;
 
 /* ------------------------------------------------------------ hero */
 
-.hero { padding-block: clamp(1.5rem, 5vw, 4rem) clamp(3rem, 8vw, 6rem); }
-.hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+.hero { position: relative; overflow: hidden; padding-top: clamp(1.5rem, 5vw, 4rem); }
+.hero-grid { position: relative; z-index: 2; display: grid; gap: 2.5rem; align-items: center; }
+.hero-art { position: relative; z-index: 1; width: 100%; height: clamp(130px, 21vw, 300px); margin-top: 1rem; }
 @media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 3rem; } }
 .hero h1 { max-width: 9ch; font-size: clamp(3.1rem, 9.6vw, 7.4rem); }
 .lede {
@@ -274,7 +276,7 @@ main p a:hover, .steps a:hover, .prose a:hover { text-decoration-thickness: 2px;
 
 /* The phone sits on loose blocks, like lectures on a timetable.
    They fill in once on load and then stay put. */
-.hero-stage { position: relative; width: min(100%, 23rem); margin-inline: auto; }
+.hero-stage { position: relative; width: min(100%, 23rem); margin-inline: auto; margin-bottom: -2rem; }
 .hero-stage .blk { position: absolute; border-radius: var(--r-block); transform-origin: 50% 100%; }
 .blk-1 { left: 0; top: 30%; width: 54%; height: 40%; background: var(--olive); }
 .blk-2 { right: 0; top: 12%; width: 42%; height: 24%; background: var(--powder); }
@@ -282,11 +284,13 @@ main p a:hover, .steps a:hover, .prose a:hover { text-decoration-thickness: 2px;
 .blk-4 { left: 4%; bottom: 7%; width: 28%; height: 9%; background: var(--butter); }
 .hero-stage img { position: relative; width: 100%; height: auto; }
 @media (prefers-reduced-motion: no-preference) {
+  .js .sun { animation: sunrise 2.4s cubic-bezier(0.2, 0.7, 0.15, 1) 0.2s both; }
   .js .hero-stage .blk { animation: fill 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .js .blk-2 { animation-delay: 0.12s; }
   .js .blk-3 { animation-delay: 0.24s; }
   .js .blk-4 { animation-delay: 0.36s; }
 }
+@keyframes sunrise { from { transform: translateY(130px); } to { transform: translateY(0); } }
 @keyframes fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
 /* -------------------------------------------------------- sections */
@@ -311,7 +315,7 @@ main p a:hover, .steps a:hover, .prose a:hover { text-decoration-thickness: 2px;
 
 /* ------------------------------------------------------ app icon */
 
-.app-icon { width: 4rem; height: 4rem; border-radius: 22%; background: #14291f; object-fit: cover; flex: none; }
+.app-icon { width: 4rem; height: 4rem; border-radius: 22%; background: #17291d; object-fit: cover; flex: none; }
 .app-icon-xl { width: 6.5rem; height: 6.5rem; }
 @media (min-width: 720px) { .app-icon-xl { width: 9.5rem; height: 9.5rem; } }
 
@@ -436,12 +440,23 @@ main p a:hover, .steps a:hover, .prose a:hover { text-decoration-thickness: 2px;
 /* ------------------------------------------------------------ band */
 
 .band {
-  --tint: var(--blush);
+  --text: #eddcbc;
+  --muted: #b4c0ac;
+  --line: rgba(237, 221, 188, 0.2);
+  --hover: rgba(237, 221, 188, 0.08);
+  --cta-bg: #eddcbc;
+  --cta-fg: #0f1b13;
+  --cta-hover: #f8edd2;
+  --olive: #2f4a38;
+  --focus: #eddcbc;
+  --tint: var(--forest);
+  color: var(--text);
   padding: clamp(2rem, 6vw, 4.5rem);
   border-radius: calc(var(--r-block) + 12px);
   background: var(--tint);
 }
 .band h2 { font-size: clamp(2.2rem, 6vw, 4.6rem); max-width: 12ch; }
+.band .btn-secondary { color: var(--text); }
 .band .prose-lede { margin-top: 1.5rem; }
 
 /* -------------------------------------------------------- app page */
@@ -558,18 +573,18 @@ main p a:hover, .steps a:hover, .prose a:hover { text-decoration-thickness: 2px;
 /* ---------------------------------------------------------- footer */
 
 .site-footer {
-  --bg: #14291f;
-  --text: #eef3ea;
-  --muted: #b3c3b6;
-  --focus: #eef3ea;
+  --bg: #17291d;
+  --text: #eddcbc;
+  --muted: #b4c0ac;
+  --focus: #eddcbc;
   margin-top: clamp(2rem, 5vw, 4rem);
   padding-block: 3rem;
   border-radius: calc(var(--r-block) + 12px) calc(var(--r-block) + 12px) 0 0;
   background: var(--bg);
   color: var(--text);
 }
-:root[data-theme="dark"] .site-footer { --bg: #1a2a20; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-footer { --bg: #1a2a20; } }
+:root[data-theme="dark"] .site-footer { --bg: #16261b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-footer { --bg: #16261b; } }
 .footer-inner { display: grid; gap: 1.5rem; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 .footer-nav a { padding-block: 0.5rem; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em; }
