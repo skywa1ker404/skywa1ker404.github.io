@@ -49,6 +49,8 @@ for f in pages:
     for t, a in tags:
         if t == "img":
             alt = (a.get("alt") or "").strip()
+            if a.get("alt") == "" and int(a.get("width") or 999) <= 48:
+                continue  # small decorative icon inside a button that already has text
             check(len(alt) > 3 and alt.lower() not in ("image", "icon", "img", "photo", "picture"), f"{rel}: img missing a meaningful alt ({a.get('src')})")
             check(bool(a.get("width") and a.get("height")), f"{rel}: img without width/height ({a.get('src')})")
     check(names.count("main") == 1, f"{rel}: expected exactly one <main>")

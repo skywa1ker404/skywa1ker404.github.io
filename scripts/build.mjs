@@ -60,33 +60,6 @@ const I = {
 
 const mark = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 22.5h24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9.5 22.5a6.5 6.5 0 0 1 13 0Z" fill="currentColor"/></svg>`;
 
-/* ------------------------------------------------------------- hero artwork */
-
-/** Layered contour ridges. Back to front; each ridge is filled with the page
- *  background so the sun (drawn first) rises from behind them. */
-function contours() {
-  const W = 1440, H = 440, N = 9;
-  let out = "";
-  for (let i = 0; i < N; i++) {
-    const base = 128 + i * 32;
-    const a1 = 20 + i * 2.6, a2 = 7 + i * 0.9;
-    const f1 = 210 + i * 14, f2 = 79 + i * 6;
-    let line = "";
-    for (let x = 0; x <= W; x += 16) {
-      const y = base + a1 * Math.sin(x / f1 + i * 1.37) + a2 * Math.sin(x / f2 + i * 2.11);
-      line += `${x === 0 ? "M" : "L"}${x} ${y.toFixed(1)}`;
-    }
-    const o = (0.16 + i * 0.075).toFixed(2);
-    // Fill and stroke are separate paths so the closing edges are never stroked.
-    out += `<path d="${line}L${W} ${H}L0 ${H}Z" fill="var(--bg)"/>`;
-    out += `<path d="${line}" fill="none" stroke="var(--text)" stroke-opacity="${o}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
-  }
-  return `<svg class="hero-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-    <circle class="sun" cx="1010" cy="92" r="64" fill="var(--text)"/>
-    ${out}
-  </svg>`;
-}
-
 /* --------------------------------------------------------------- page shell */
 
 const NAV = [
@@ -116,8 +89,8 @@ function shell({ path, title, description, body, jsonld, noindex = false, ogType
   <meta name="description" content="${esc(description)}">
   ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1B13">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#E8EDE3">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1612">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F8F6">
   <meta property="og:site_name" content="${esc(NAME)}">
   <meta property="og:type" content="${ogType}">
   <meta property="og:title" content="${esc(fullTitle)}">
@@ -219,7 +192,7 @@ function gallerySection(p, { id, heading }) {
       (it, i) => `<figure><img src="/${esc(it.image)}" alt="${esc(it.alt)}" width="440" height="850" ${i < 2 ? "" : 'loading="lazy" '}decoding="async"><figcaption>${esc(it.label)}</figcaption></figure>`
     )
     .join("");
-  return `<section class="section section-tight" aria-labelledby="${id}">
+  return `<section class="gallery-band" aria-labelledby="${id}">
       <div class="wrap">
         <h2 id="${id}">${esc(heading)}</h2>
         <p class="muted shots-note">Drawn for this site with invented subjects and notes, not screenshots.</p>
@@ -249,59 +222,50 @@ function homePage() {
   const repoURL = `https://github.com/${repoName(featured.repo)}`;
   const others = projects.filter((p) => p !== featured);
 
+  const features = Array.isArray(featured.features) ? featured.features : [];
+  const phone = (featured.showcase || [])[0];
   const body = `
     <section class="hero">
-      <div class="wrap hero-copy">
-        <h1>Small Android apps, made by one&nbsp;student.</h1>
-        <p class="lede">I'm Skywa1ker404. I make small apps and publish the source. The first is ${esc(featured.name)}, ${esc(featured.blurb || featured.tagline)}</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="/apps/${encodeURIComponent(featured.slug)}/"><span>See ${esc(featured.name)}</span></a>
-          ${extBtn(GITHUB, "Source on GitHub", "btn btn-secondary", I.code)}
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>How many lectures can I still skip?</h1>
+          <p class="lede">${esc(featured.name)} counts it for you. It's a free Android app for attendance, notes and deadlines that works offline, and the source is open. I'm Skywa1ker404, a student, and I made it.</p>
+          <div class="actions">
+            <a class="btn btn-primary btn-icon" href="/apps/${encodeURIComponent(featured.slug)}/"><img src="${iconSrc(featured)}" alt="" width="36" height="36"><span>Get ${esc(featured.name)}</span></a>
+            ${extBtn(repoURL, "Source on GitHub", "btn btn-secondary", I.code)}
+          </div>
+        </div>
+        <div class="hero-stage">
+          <span class="blk blk-1" aria-hidden="true"></span><span class="blk blk-2" aria-hidden="true"></span><span class="blk blk-3" aria-hidden="true"></span><span class="blk blk-4" aria-hidden="true"></span>
+          ${phone ? `<img src="/${esc(phone.image)}" alt="${esc(phone.alt)}" width="880" height="1700" decoding="async" fetchpriority="high">` : ""}
         </div>
       </div>
-      ${contours()}
     </section>
 
-    <section class="section" aria-labelledby="building">
+    ${features.length ? `<section class="section" aria-labelledby="does">
       <div class="wrap">
-        <h2 id="building">The first app</h2>
-        <article class="feature">
-          <img class="app-icon app-icon-lg" src="${iconSrc(featured)}" alt="${esc(featured.name)} app icon" width="132" height="132">
-          <div class="feature-body">
-            <h3><a href="/apps/${encodeURIComponent(featured.slug)}/">${esc(featured.name)}</a></h3>
-            <p class="feature-tagline">${esc(featured.tagline || "")}</p>
-            <p>${esc(featured.summary || featured.description)}</p>
-            <dl class="facts">
-              <div><dt>Status</dt><dd>${statusPill(featured)}</dd></div>
-              <div><dt>Platform</dt><dd>${esc((featured.platforms || []).join(", ") || "—")}</dd></div>
-              <div><dt>Licence</dt><dd>${esc(featured.license || "See repository")}</dd></div>
-            </dl>
-            <div class="actions">
-              <a class="btn btn-primary" href="/apps/${encodeURIComponent(featured.slug)}/"><span>Project page</span></a>
-              ${extBtn(repoURL, "Source")}
-            </div>
-          </div>
-        </article>
-        ${others.length ? `<ul class="rows rows-after">${others.map(projectRow).join("")}</ul>` : ""}
+        <h2 id="does">What ${esc(featured.name)} does</h2>
+        <div class="mosaic">${features.map((f) => `<div class="block"><h3>${esc(f.title)}</h3><p>${esc(f.content)}</p></div>`).join("")}</div>
+        <div class="actions"><a class="btn btn-secondary" href="/apps/${encodeURIComponent(featured.slug)}/"><span>See it on its own page</span></a></div>
       </div>
-    </section>
+    </section>` : ""}
+
+    ${others.length ? `<section class="section section-tight"><div class="wrap"><ul class="rows">${others.map(projectRow).join("")}</ul></div></section>` : ""}
 
     <section class="section" aria-labelledby="install">
       <div class="wrap split">
         <div class="split-head">
           <h2 id="install">Installing without a store</h2>
-          <p class="muted">Projects here ship as APK files on GitHub Releases, so there's no store review to wait on.</p>
+          <p class="muted">Apps here ship as APK files on GitHub Releases, so there's no store review to wait on.</p>
         </div>
         ${installSteps(null)}
       </div>
     </section>
 
-    <section class="section" aria-labelledby="support">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2 id="support">Free, and kept that way</h2>
-        </div>
-        <div>
+    <section class="section section-tight" aria-labelledby="support">
+      <div class="wrap">
+        <div class="band">
+          <h2 id="support">Free, and kept that way.</h2>
           <p class="prose-lede">If an app saves you time, you can buy me a chai. If you'd rather not, a bug report or a star on GitHub helps just as much.</p>
           <div class="actions">
             ${extBtn(CHAI, "Buy me a chai", "btn btn-primary", I.cup)}
@@ -396,9 +360,9 @@ function appPage(p) {
     </section>
 
     ${list(p.features).length ? `<section class="section" aria-labelledby="features">
-      <div class="wrap split">
-        <div class="split-head"><h2 id="features">What it does</h2></div>
-        <div class="stack">${block(list(p.features))}</div>
+      <div class="wrap">
+        <h2 id="features">What it does</h2>
+        <div class="mosaic">${list(p.features).map((f) => `<div class="block"><h3>${esc(f.title)}</h3><p>${esc(f.content)}</p></div>`).join("")}</div>
       </div>
     </section>` : ""}
 
@@ -408,7 +372,7 @@ function appPage(p) {
           <h2 id="safety">Privacy</h2>
           <p class="muted">In my words, not an independent audit.</p>
         </div>
-        <div class="stack">${block(list(p.dataSafety))}</div>
+        <div class="stack stack-cols">${block(list(p.dataSafety))}</div>
       </div>
     </section>` : ""}
 
