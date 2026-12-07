@@ -10,6 +10,7 @@
  * not in the generated HTML.
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,6 +22,12 @@ const CHAI = "https://www.buymeachai.in/skywa1ker404";
 // Fixed (not the build date) so rebuilds are deterministic; script.js shows the current year.
 const YEAR = 2026;
 const PRIVACY_UPDATED = "December 7, 2026";
+
+// A short hash of each asset goes in its URL, so browsers fetch the new file as soon as it changes
+// instead of showing a cached older stylesheet or script.
+const stamp = (file) => createHash("sha1").update(readFileSync(join(ROOT, file))).digest("hex").slice(0, 8);
+const CSS_V = stamp("styles.css");
+const JS_V = stamp("script.js");
 
 const projects = JSON.parse(readFileSync(join(ROOT, "data/projects.json"), "utf8"));
 
@@ -137,9 +144,9 @@ function shell({ path, title, description, body, jsonld, noindex = false, ogType
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=${CSS_V}">
   <script>${THEME_BOOT}</script>
-  <script src="/script.js" defer></script>${jsonld ? `\n  <script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ""}
+  <script src="/script.js?v=${JS_V}" defer></script>${jsonld ? `\n  <script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ""}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
