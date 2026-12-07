@@ -3,8 +3,8 @@
     "slug": "absencium",
     "name": "Absencium",
     "tagline": "Your student companion.",
-    "description": "A student organiser for missed-class notes, attendance, reminders, assignments, and academic planning.",
-    "status": "In development",
+    "description": "I'm a student, and I wanted one app for the questions I ask during a semester. How much can I still skip this week? Did I ever get the notes from the day I was away? What is due before the exams? Absencium is my answer. It's free, it has no account and no ads, and it works offline.",
+    "status": "Released",
     "category": "Student productivity",
     "platforms": [
       "Android"
@@ -18,178 +18,101 @@
     "obtainium": true,
     "packageName": "",
     "license": "GPL-3.0",
-    "privacySummary": "Designed around local-first storage. Optional online AI features, if included in a release, may send selected content to the configured provider. Check the current release and privacy documentation before using those features.",
     "dataSafety": [
       {
-        "title": "Local storage",
-        "content": "The intended design stores notes and academic information locally on the device."
+        "title": "On your phone",
+        "content": "Notes, attendance, subjects and settings are stored on the device. There is no analytics and no advertising."
       },
       {
-        "title": "Optional AI features",
-        "content": "If enabled in a release, AI features may transmit the content you choose to submit to the configured service. Review the current app settings and provider terms."
+        "title": "When AI is on",
+        "content": "Only what you choose to send goes to the provider you picked, under that provider's terms. The API key is stored encrypted on the device."
       },
       {
-        "title": "Check each release",
-        "content": "Behaviour can change between versions. Read the source code and release notes for the version you install. This site doesn't claim that any version has been independently audited."
+        "title": "Backups",
+        "content": "There is no sync, on purpose. Settings, Storage & Data writes a backup file you choose. Android's own app backup is off."
       }
     ],
     "features": [
       {
         "title": "Attendance",
-        "content": "Mark lectures present, absent, excused, extra or bunked. See your percentage per subject, a bunk buffer, a month calendar, a timetable, holidays and exam days, and what-if planning."
+        "content": "Mark each lecture present, absent, excused, extra or bunked. You see your percentage per subject against your goal, and how many lectures you can still miss."
       },
       {
         "title": "Vault",
-        "content": "One folder per subject with a block editor for text, tables, photos, sketches and recordings, a syllabus tree, drafts, search across everything and a trash you can restore from."
+        "content": "One folder per subject. A block editor for text, checklists, tables, photos, sketches and voice recordings, a syllabus tree, search across everything, and a trash that keeps deleted items for 30 days."
       },
       {
         "title": "Study tools",
-        "content": "Focus timer, stopwatch and breaks, flashcards, grades and GPA, a calendar with a to-do list, and exports to calendar, CSV and PDF."
+        "content": "Pomodoro and stopwatch timers, flashcards, grades and GPA, a to-do list, and exports to calendar, CSV and PDF."
       },
       {
         "title": "Reminders",
-        "content": "Reminders before lectures and exams, or when your attendance slips under your goal. All off until you choose them."
+        "content": "Before a lecture, before an exam, or when your attendance drops under your goal. Nothing is on until you switch it on."
       },
       {
-        "title": "AI, optional",
-        "content": "Off by default. Add your own provider and key to chat or to summarise, shorten, translate or quiz yourself from a note. Nothing is sent until you press an AI button."
+        "title": "AI, bring your own key",
+        "content": "Optional and off by default. Add your own provider and key to chat, or to summarise, shorten, translate and quiz yourself from a note. Nothing leaves the phone until you press an AI button."
       },
       {
         "title": "Looks",
-        "content": "Light, dark and Monet colours, 24 presets or your own hex colours, Liquid Glass and other styles, and settings for corner radius, bottom bar and avatar."
-      },
-      {
-        "title": "Offline-first",
-        "content": "Core features work without a connection or an account. Your data stays on the phone and moves only when you make a backup."
-      }
-    ],
-    "details": [
-      {
-        "title": "App overview",
-        "content": "Absencium is being developed as a student companion for organising academic life. Features described here represent the intended project direction; availability depends on the published build."
-      },
-      {
-        "title": "Compatibility",
-        "content": "Android 9.0 (API 28) or newer."
-      },
-      {
-        "title": "Permissions",
-        "content": "Permissions depend on enabled features and the released build. Review the Android permission prompts and source code before granting access."
-      },
-      {
-        "title": "Licence and source",
-        "content": "The project repository declares GPL-3.0. Review the repository's current LICENSE and third-party notices for the exact terms and attribution requirements."
+        "content": "Light, dark or Monet colours, 24 presets, Liquid Glass, and a corner radius, avatar and bottom bar you can change."
       }
     ],
     "blurb": "an organiser for students who miss class: notes, attendance and deadlines in one place, built to work offline.",
     "ogImage": "/assets/absencium/og.png",
-    "tour": [
-      {
-        "image": "assets/absencium/feature-attendance.png",
-        "alt": "Attendance that does the maths: the attendance calendar and subject bars next to the timetable editor. An illustration with invented content.",
-        "width": 1400,
-        "height": 640
-      },
-      {
-        "image": "assets/absencium/feature-vault.png",
-        "alt": "A vault for your notes: subject folders next to the note editor. An illustration with invented content.",
-        "width": 1400,
-        "height": 640
-      },
-      {
-        "image": "assets/absencium/feature-study.png",
-        "alt": "Study tools in one place: timers, tools and the exam countdown. An illustration with invented content.",
-        "width": 1400,
-        "height": 640
-      },
-      {
-        "image": "assets/absencium/feature-ai.png",
-        "alt": "AI on your terms: the AI chat next to the note editor and its AI actions. An illustration with invented content.",
-        "width": 1400,
-        "height": 640
-      },
-      {
-        "image": "assets/absencium/feature-looks.png",
-        "alt": "Make it your own: the Appearance screen next to the home screen. An illustration with invented content.",
-        "width": 1400,
-        "height": 640
-      },
-      {
-        "image": "assets/absencium/presets.png",
-        "alt": "Eight of the colour presets as small previews: Nord, Dracula, Gruvbox, Catppuccin, Solarized, Rose Pine, Tokyo Night and Monochrome",
-        "width": 1400,
-        "height": 560
-      }
-    ],
-    "privacyImage": {
-      "image": "assets/absencium/privacy.png",
-      "alt": "Notes, attendance and settings stay on the phone; only what you send to an AI provider you chose ever leaves it",
-      "width": 1400,
-      "height": 560
-    },
-    "apkNote": "Almost every phone from the last several years needs the arm64-v8a file. Very old 32-bit phones need armeabi-v7a, and x86_64 is for emulators and some Chromebooks.",
+    "apkNote": "Most phones from the last several years need arm64-v8a. Very old 32-bit phones need armeabi-v7a, and x86_64 is for emulators and some Chromebooks.",
     "showcase": [
       {
         "image": "assets/absencium/phone-home.webp",
         "label": "Home",
-        "text": "Your percentage, the bunk buffer, absences without notes and what is next.",
         "alt": "Home: attendance percentage with a bunk buffer, absences without notes, next lecture. An illustration with invented content."
       },
       {
         "image": "assets/absencium/phone-attendance.webp",
         "label": "Attendance",
-        "text": "A month calendar and a progress bar for every subject, with your goal marked.",
         "alt": "Attendance: month calendar and subject progress bars with a goal marker. An illustration with invented content."
       },
       {
         "image": "assets/absencium/phone-timetable.webp",
         "label": "Timetable",
-        "text": "Weekly lectures with room, teacher and type, searchable and copyable between days.",
         "alt": "Timetable: lectures for one day, with a copy-day option. An illustration with invented content."
       },
       {
         "image": "assets/absencium/phone-vault.webp",
         "label": "Vault",
-        "text": "One folder per subject, with finished notes and guides counted.",
         "alt": "Vault: one folder per subject with note counts. An illustration with invented content."
       },
       {
         "image": "assets/absencium/phone-editor.webp",
         "label": "Notes",
-        "text": "A block editor: headings, checklists, tables, photos, doodles and voice recordings.",
         "alt": "Note editor with the block toolbar. An illustration with invented content."
       },
       {
         "image": "assets/absencium/phone-editor-ai.webp",
         "label": "Note actions",
-        "text": "Summarise, polish or quiz yourself, only when you press the button.",
         "alt": "Note editor with the AI actions sheet. An illustration with invented content."
       },
       {
         "image": "assets/absencium/phone-study.webp",
         "label": "Study",
-        "text": "Timers, flashcards, grades and a countdown to each exam.",
         "alt": "Study: focus timers and study tools. An illustration with invented content."
       },
       {
         "image": "assets/absencium/phone-exams.webp",
         "label": "Exams",
-        "text": "Every exam with a priority and the days that are left.",
         "alt": "Exam countdown cards with dates and priority. An illustration with invented content."
       },
       {
         "image": "assets/absencium/phone-ai.webp",
         "label": "AI chat",
-        "text": "Bring your own key. Starter ideas come from your own timetable and notes.",
         "alt": "AI chat with starter suggestions. An illustration with invented content."
       },
       {
         "image": "assets/absencium/phone-appearance.webp",
         "label": "Looks",
-        "text": "Presets, Monet, Liquid Glass and your own colours.",
         "alt": "Appearance: mode, colour and style options. An illustration with invented content."
       }
     ],
-    "demo": "bunk"
+    "summary": "A free student companion for Android that keeps attendance, notes and deadlines on your phone. No account, no ads, and it works offline."
   }
 ]

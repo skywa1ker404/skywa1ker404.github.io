@@ -197,7 +197,7 @@ function installSteps(p) {
   return `<ol class="steps">
     <li>
       <h3>Download the APK</h3>
-      <p>Open the project's Releases page on GitHub and download the APK for your phone. ${p?.apkNote ? esc(p.apkNote) : "If you're not sure which one, pick the file named <em>universal</em>. Most recent phones use <code>arm64-v8a</code>."}</p>
+      <p>${p?.apkNote ? `Take the file for your phone from the list above, or from the Releases page on GitHub. ${esc(p.apkNote)}` : "Open the project's Releases page on GitHub and download the APK for your phone. Most phones from the last several years need <code>arm64-v8a</code>."}</p>
     </li>
     <li>
       <h3>Allow the install</h3>
@@ -210,55 +210,21 @@ function installSteps(p) {
   </ol>`;
 }
 
-/* Phone showcase: every screen is a real <figure> in the page, so without JavaScript they sit in a scrolling row.
-   script.js turns them into one phone that changes screen, with chips, a caption, swipe, arrow keys and a pause button. */
-function showcaseSection(p, { id, heading, intro = "" }) {
+/* The screens in a plain row you can scroll sideways. No script, no autoplay. */
+function gallerySection(p, { id, heading }) {
   const items = Array.isArray(p.showcase) ? p.showcase : [];
   if (!items.length) return "";
-  const phones = items
+  const figs = items
     .map(
-      (it, i) => `<figure class="phone" data-label="${esc(it.label)}" data-text="${esc(it.text)}"><img src="/${esc(it.image)}" alt="${esc(it.alt)}" width="440" height="850" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><figcaption><strong>${esc(it.label)}</strong> ${esc(it.text)}</figcaption></figure>`
+      (it, i) => `<figure><img src="/${esc(it.image)}" alt="${esc(it.alt)}" width="440" height="850" ${i < 2 ? "" : 'loading="lazy" '}decoding="async"><figcaption>${esc(it.label)}</figcaption></figure>`
     )
     .join("");
-  return `<section class="section section-tight showcase-section" aria-labelledby="${id}">
+  return `<section class="section section-tight" aria-labelledby="${id}">
       <div class="wrap">
         <h2 id="${id}">${esc(heading)}</h2>
-        <p class="muted shots-note">${intro || "Illustrations with invented subjects and notes, not screenshots."}</p>
-        <div class="showcase" data-showcase aria-label="Screens of ${esc(p.name)}">
-          <div class="showcase-stage"><div class="phones">${phones}</div></div>
-          <div class="showcase-side">
-            <div class="showcase-chips" role="tablist" aria-label="Choose a screen" data-chips></div>
-            <div class="showcase-caption" aria-live="polite"><strong data-cap-title></strong><p data-cap-text></p></div>
-            <div class="showcase-controls"><button class="btn btn-secondary" type="button" data-showcase-toggle aria-pressed="false"><span>Pause</span></button><span class="showcase-bar" aria-hidden="true"><i data-bar></i></span></div>
-          </div>
-        </div>
+        <p class="muted shots-note">Drawn for this site with invented subjects and notes, not screenshots.</p>
       </div>
-    </section>`;
-}
-
-/* A small calculator that uses the same sums the app shows for a subject. Nothing is stored or sent. */
-function mathsSection() {
-  return `<section class="section" aria-labelledby="maths">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2 id="maths">Try the maths</h2>
-          <p class="muted">The same sums the app does for every subject. Move the sliders; nothing here is saved or sent anywhere.</p>
-        </div>
-        <form class="calc" data-calc autocomplete="off">
-          <div class="calc-grid">
-            <label>Lectures held so far<input type="number" inputmode="numeric" min="1" max="500" value="40" data-in="held"></label>
-            <label>Lectures you attended<input type="number" inputmode="numeric" min="0" max="500" value="32" data-in="attended"></label>
-            <label class="calc-range">Your goal <output data-out="goal">75%</output><input type="range" min="50" max="95" step="1" value="75" data-in="goal"></label>
-            <label class="calc-range">If you skip the next <output data-out="skip">3 lectures</output><input type="range" min="0" max="15" step="1" value="3" data-in="skip"></label>
-          </div>
-          <div class="calc-result" aria-live="polite">
-            <div class="calc-now"><span class="calc-label">Now</span><strong data-res="now">80%</strong></div>
-            <div class="calc-after"><span class="calc-label">After skipping</span><strong data-res="after">74.4%</strong></div>
-            <div class="meter" aria-hidden="true"><i class="meter-fill" data-meter></i><i class="meter-after" data-meter-after></i><i class="meter-goal" data-meter-goal></i></div>
-            <p class="calc-verdict" data-res="verdict"></p>
-          </div>
-        </form>
-      </div>
+      <div class="wrap"><div class="gallery" tabindex="0" role="group" aria-label="Screens of ${esc(p.name)}, scroll sideways">${figs}</div></div>
     </section>`;
 }
 
@@ -296,17 +262,15 @@ function homePage() {
       ${contours()}
     </section>
 
-    ${showcaseSection(featured, { id: "see-it", heading: `${featured.name}, screen by screen` })}
-
     <section class="section" aria-labelledby="building">
       <div class="wrap">
-        <h2 id="building">In progress</h2>
+        <h2 id="building">The first app</h2>
         <article class="feature">
           <img class="app-icon app-icon-lg" src="${iconSrc(featured)}" alt="${esc(featured.name)} app icon" width="132" height="132">
           <div class="feature-body">
             <h3><a href="/apps/${encodeURIComponent(featured.slug)}/">${esc(featured.name)}</a></h3>
             <p class="feature-tagline">${esc(featured.tagline || "")}</p>
-            <p>${esc(featured.description)}</p>
+            <p>${esc(featured.summary || featured.description)}</p>
             <dl class="facts">
               <div><dt>Status</dt><dd>${statusPill(featured)}</dd></div>
               <div><dt>Platform</dt><dd>${esc((featured.platforms || []).join(", ") || "—")}</dd></div>
@@ -395,17 +359,7 @@ function appPage(p) {
   const list = (a) => (Array.isArray(a) ? a : []);
   const block = (items) =>
     items.map((it) => `<div class="entry"><h3>${esc(it.title)}</h3><p>${esc(it.content)}</p></div>`).join("");
-  // Pictures are illustrations with invented content (see data/projects.json), so every block that shows them says so.
-  const tour = list(p.tour);
-  const fig = (it) => `<figure><img src="/${esc(it.image)}" alt="${esc(it.alt)}" width="${Number(it.width)}" height="${Number(it.height)}" loading="lazy" decoding="async"></figure>`;
-  const shotsSection = showcaseSection(p, { id: "look-inside", heading: "A look inside" });
-  const tourSection = tour.length ? `<section class="section" aria-labelledby="tour">
-      <div class="wrap">
-        <h2 id="tour">Feature tour</h2>
-        <div class="tour">${tour.map(fig).join("")}</div>
-      </div>
-    </section>` : "";
-
+  const shotsSection = gallerySection(p, { id: "look-inside", heading: "A look inside" });
   const body = `
     <section class="page-head app-head">
       <div class="wrap">
@@ -436,39 +390,31 @@ function appPage(p) {
 
     <section class="section section-tight" aria-labelledby="about-app">
       <div class="wrap split">
-        <div class="split-head"><h2 id="about-app">About ${esc(p.name)}</h2></div>
-        <div class="stack">
-          <p class="prose-lede">${esc(p.description || "")}</p>
-          ${block(list(p.details))}
-        </div>
+        <div class="split-head"><h2 id="about-app">About</h2></div>
+        <p class="prose-lede">${esc(p.description || "")}</p>
       </div>
     </section>
 
     ${list(p.features).length ? `<section class="section" aria-labelledby="features">
       <div class="wrap split">
-        <div class="split-head"><h2 id="features">What it's for</h2></div>
+        <div class="split-head"><h2 id="features">What it does</h2></div>
         <div class="stack">${block(list(p.features))}</div>
       </div>
     </section>` : ""}
 
-    ${p.demo === "bunk" ? mathsSection() : ""}
-
-    ${tourSection}
-
     ${list(p.dataSafety).length ? `<section class="section" aria-labelledby="safety">
       <div class="wrap split">
         <div class="split-head">
-          <h2 id="safety">Your data</h2>
-          <p class="muted">Written by the developer. It isn't an independent security audit.</p>
+          <h2 id="safety">Privacy</h2>
+          <p class="muted">In my words, not an independent audit.</p>
         </div>
-        <div class="stack">${block(list(p.dataSafety))}${p.privacySummary ? `<p class="muted">${esc(p.privacySummary)}</p>` : ""}</div>
-      </div>${p.privacyImage ? `
-      <div class="wrap tour">${fig(p.privacyImage)}</div>` : ""}
+        <div class="stack">${block(list(p.dataSafety))}</div>
+      </div>
     </section>` : ""}
 
     <section class="section" aria-labelledby="install-app">
       <div class="wrap split">
-        <div class="split-head"><h2 id="install-app">Install ${esc(p.name)}</h2><p class="muted">The files below come straight from the latest GitHub release.</p></div>
+        <div class="split-head"><h2 id="install-app">Install ${esc(p.name)}</h2></div>
         <div>
           <div class="apk-list" data-apk-list hidden></div>
           ${installSteps(p)}
@@ -478,7 +424,7 @@ function appPage(p) {
 
     <section class="section" aria-labelledby="releases">
       <div class="wrap split">
-        <div class="split-head"><h2 id="releases">Releases</h2><p class="muted">Loaded from GitHub when you open this page.</p></div>
+        <div class="split-head"><h2 id="releases">Releases</h2></div>
         <div data-release-list aria-live="polite">
           <p class="muted">Loading releases…</p>
           <noscript><p>Turn on JavaScript to see releases here, or <a href="${repoURL}/releases">read them on GitHub</a>.</p></noscript>
@@ -509,7 +455,7 @@ function appPage(p) {
   return shell({
     path,
     title: p.name,
-    description: `${p.description || p.tagline} ${list(p.platforms).join(", ")} app, ${p.license || "open source"}, ${p.status ? p.status.toLowerCase() : "source on GitHub"}.`.replace(/\s+/g, " "),
+    description: `${p.summary || p.description || p.tagline} ${list(p.platforms).join(", ")} app, ${p.license || "open source"}, ${p.status ? p.status.toLowerCase() : "source on GitHub"}.`.replace(/\s+/g, " "),
     body,
     ogType: "website",
     ogImage: p.ogImage,
@@ -517,7 +463,7 @@ function appPage(p) {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       name: p.name,
-      description: p.description,
+      description: p.summary || p.description,
       applicationCategory: "EducationalApplication",
       operatingSystem: list(p.platforms).join(", ") || "Android",
       url: SITE + path,
@@ -552,7 +498,7 @@ function aboutPage() {
     <section class="section">
       <div class="wrap split">
         <div class="split-head"><h2>Downloads</h2></div>
-        <p class="prose-lede">Download buttons point at published GitHub releases. A project marked <em>In development</em> may not have an APK yet, and its page will say so.</p>
+        <p class="prose-lede">Download buttons point at published GitHub releases. A project that is still in development may not have an APK yet, and its page will say so.</p>
       </div>
     </section>
     <section class="section">
