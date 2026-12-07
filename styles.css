@@ -615,6 +615,40 @@ main p a:hover, .steps a:hover, .prose a:hover { text-decoration-thickness: 2px;
   .site-footer { padding-bottom: 3rem; }
 }
 
+/* ----------------------------------------------------------- motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  /* Hero: the words arrive one after another, the phone rises, then rests with a slow drift. */
+  .js .hero h1 { animation: arrive 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s both; }
+  .js .hero .lede { animation: arrive 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both; }
+  .js .hero .actions { animation: arrive 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.32s both; }
+  .js .hero-stage img { animation: rise 0.9s cubic-bezier(0.3, 1.25, 0.5, 1) 0.3s both; }
+  .js .hero-stage { animation: drift 9s ease-in-out 1.6s infinite; }
+  .js .app-head .app-icon { animation: rise 0.8s cubic-bezier(0.3, 1.25, 0.5, 1) 0.05s both; }
+
+  /* Scrolling in: the same springy pop for every block, staggered by position in its group. */
+  .js .rv { opacity: 0; transform: translateY(22px) scale(0.97); transform-origin: 50% 100%; }
+  .js .rv-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.45s ease calc(var(--i, 0) * 70ms), transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) calc(var(--i, 0) * 70ms);
+  }
+
+  /* Touch feedback that answers the pointer. */
+  .block, .row a, .btn, .release { transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1), background 0.15s; }
+  @media (hover: hover) {
+    .block:hover { transform: translateY(-4px) rotate(-0.4deg); }
+    .row a:hover { transform: translateY(-3px); }
+    .btn:hover { transform: translateY(-2px) scale(1.03); }
+  }
+  .btn:active { transform: scale(0.97); }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(60px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

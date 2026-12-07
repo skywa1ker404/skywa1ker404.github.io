@@ -350,6 +350,36 @@
     });
   }
 
+  /* ----------------------------------------------------------- motion */
+
+  /* Blocks, rows and steps pop in once as they scroll into view. Only transform and opacity change,
+     and nothing is hidden unless this script runs, so the page is complete without it. */
+  function initReveal() {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const targets = document.querySelectorAll(".mosaic .block, .rows .row, .steps li, .band, .gallery figure, .stack-cols .entry, .facts-wide");
+    if (!targets.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("rv-in");
+          io.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+    targets.forEach((el) => {
+      const siblings = Array.from(el.parentElement.children);
+      el.style.setProperty("--i", String(Math.min(siblings.indexOf(el), 5)));
+      el.classList.add("rv");
+      /* Once it has popped in, drop the stagger so hover effects respond at once. */
+      el.addEventListener("transitionend", (e) => {
+        if (e.propertyName === "transform") el.classList.remove("rv", "rv-in");
+      });
+      io.observe(el);
+    });
+  }
+
   /* ------------------------------------------------------------- init */
 
   initTheme();
@@ -358,4 +388,5 @@
   initDownloadDialog();
   initChangelog();
   initReleases();
+  initReveal();
 })();
