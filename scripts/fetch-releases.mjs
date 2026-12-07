@@ -1,5 +1,5 @@
 /* Saves each project's published GitHub releases as releases/<slug>.json, so the site can show them without asking GitHub
-   from every visitor's browser (anonymous requests are limited to 60 an hour per network). Run it by hand after a release: node scripts/fetch-releases.mjs. */
+   from every visitor's browser (anonymous requests are limited to 60 an hour per network). The site asks GitHub first and uses this copy only when GitHub is unreachable or limits the network. Refresh it after a release: node scripts/fetch-releases.mjs. */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const projects = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url), "utf8"));

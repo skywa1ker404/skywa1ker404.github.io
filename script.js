@@ -100,29 +100,43 @@
       /* No usable cache. */
     }
 
-    /* The site saves the release list itself (scripts/fetch-releases.mjs), so most visits never need GitHub's API. */
-    if (slug) {
+    /* GitHub first, so a new release shows up straight away. If GitHub can't be reached or limits this
+       network, fall back to the copy saved in releases/<slug>.json (scripts/fetch-releases.mjs). */
+    const saved = async () => {
+      if (!slug) return null;
       try {
-        const saved = await fetch(`/releases/${encodeURIComponent(slug)}.json`, { cache: "no-cache" });
-        if (saved.ok) {
-          const list = await saved.json();
-          if (Array.isArray(list)) return list;
-        }
+        const res = await fetch(`/releases/${encodeURIComponent(slug)}.json`, { cache: "no-cache" });
+        if (!res.ok) return null;
+        const list = await res.json();
+        return Array.isArray(list) ? list : null;
       } catch {
-        /* Fall back to GitHub below. */
+        return null;
       }
-    }
+    };
 
-    const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=10`, {
-      headers: { Accept: "application/vnd.github+json" },
-    });
+    let res;
+    try {
+      res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=10`, {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+    } catch (error) {
+      const fallback = await saved();
+      if (fallback) return fallback;
+      throw error;
+    }
     if (res.status === 403 || res.status === 429) {
+      const fallback = await saved();
+      if (fallback) return fallback;
       const error = new Error("GitHub rate limit");
       error.rateLimited = true;
       throw error;
     }
     if (res.status === 404) return [];
-    if (!res.ok) throw new Error(`GitHub returned ${res.status}`);
+    if (!res.ok) {
+      const fallback = await saved();
+      if (fallback) return fallback;
+      throw new Error(`GitHub returned ${res.status}`);
+    }
 
     const data = (await res.json()).filter((r) => !r.draft).map(slim);
     try {
