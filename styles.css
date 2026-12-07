@@ -282,7 +282,7 @@ main p a:hover, .steps a:hover, .prose a:hover { text-decoration-thickness: 2px;
 .blk-2 { right: 0; top: 12%; width: 42%; height: 24%; background: var(--powder); }
 .blk-3 { right: 0; bottom: 16%; width: 48%; height: 20%; background: var(--blush); }
 .blk-4 { left: 4%; bottom: 7%; width: 28%; height: 9%; background: var(--butter); }
-.hero-stage img { position: relative; width: 100%; height: auto; }
+.hero-stage img { position: relative; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 93%, transparent); mask-image: linear-gradient(#000 93%, transparent); }
 @media (prefers-reduced-motion: no-preference) {
   .js .sun { animation: sunrise 2.4s cubic-bezier(0.2, 0.7, 0.15, 1) 0.2s both; }
   .js .hero-stage .blk { animation: fill 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
@@ -628,6 +628,26 @@ main p a:hover, .steps a:hover, .prose a:hover { text-decoration-thickness: 2px;
 @media (min-width: 720px) {
   .tab-bar { display: none; }
   .site-footer { padding-bottom: 3rem; }
+}
+
+
+/* ------------------------------------------------- small screens */
+
+@media (max-width: 899px) {
+  .hero h1 { font-size: clamp(3.1rem, 14vw, 5rem); max-width: none; }
+  .hero .actions { display: grid; grid-template-columns: 1fr; margin-top: 1.5rem; }
+  .hero .actions .btn { width: 100%; }
+  .hero-grid { gap: 2rem; }
+  /* Only the top of the phone shows, as if it were rising over the horizon. */
+  .hero-stage { width: min(100%, 21rem); max-height: 25rem; overflow: hidden; margin-bottom: 0; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+  .hero-stage img { -webkit-mask-image: none; mask-image: none; }
+  .hero-art { margin-top: 0; height: clamp(150px, 40vw, 200px); }
+  .mosaic .block { padding: 1.4rem 1.4rem 1.5rem; }
+  .mosaic .block h3 { font-size: 1.7rem; }
+  .section { padding-block: 3.25rem; }
+  .band { padding: 2rem 1.5rem; }
+  .band .actions { display: grid; }
+  .band .actions .btn { width: 100%; }
 }
 
 /* ----------------------------------------------------------- motion */
