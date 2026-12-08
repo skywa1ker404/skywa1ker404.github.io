@@ -75,7 +75,7 @@ for f in pages:
         check(bool(meta.get(k)), f"{rel}: missing {k}")
     check(meta.get("og:image", "").startswith("https://"), f"{rel}: og:image must be an absolute https URL")
     check(meta.get("og:url", "").startswith("https://"), f"{rel}: og:url must be an absolute https URL")
-    img_path = meta.get("og:image", "").replace(SITE, "")
+    img_path = meta.get("og:image", "").replace(SITE, "").split("?")[0]  # the ?v= part only busts caches
     check((ROOT / img_path.lstrip("/")).exists(), f"{rel}: og:image file not found ({img_path})")
     if rel != "404.html":
         canon = [a.get("href") for t, a in tags if t == "link" and a.get("rel") == "canonical"]
@@ -93,7 +93,7 @@ for m in re.finditer(r"fetch\(\s*([`'\"])(.*?)\1", js, re.S):
 dangerous = []
 for m in re.finditer(r"\$\{([^}]+)\}", js):
     expr = m.group(1).strip()
-    if re.match(r"(escapeHTML|safeURL|formatBytes|formatDate|encodeURIComponent)\(|obtainium$|`|state\.apks\.length|\w+\.length|message$|repoURL$|apks$|a\.variant|notes$|list\.length|releases\.length|cached|slim|repo\}|repo$|THEME|next$|\(size( / 1024( \*\* 2)?)?\)\.toFixed\(1\)|r\.prerelease \? |shown$|state\.apks\s|renderNotes\(|inline\(|state\.apks\.map\(apkRow\)|recommended\(a\.variant\) \? |state\.failed \? |i === 0 \? |Math\.round\(goal|goal \* 100$|\(?-?\w+ \* [\d.]+\)\.toFixed|shown\[key\]\.toFixed|to\.toFixed|max > 0 \? Math\.min|\w+ === 1 \? \"\" : \"s\"$|(after|buffer|need|now|pct|skip|k|left|label)$", expr) or expr in ("obtainium", "message", "repoURL", "key", "res.status", "size", "(a.name)"):
+    if re.match(r"(escapeHTML|safeURL|formatBytes|formatDate|encodeURIComponent)\(|obtainium$|`|state\.apks\.length|\w+\.length|message$|repoURL$|apks$|a\.variant|notes$|list\.length|releases\.length|cached|slim|repo\}|repo$|THEME|next$|\(size( / 1024( \*\* 2)?)?\)\.toFixed\(1\)|r\.prerelease \? |shown$|state\.apks\s|renderNotes\(|inline\(|body\.offsetHeight$|full$|state\.apks\.map\(apkRow\)|recommended\(a\.variant\) \? |state\.failed \? |i === 0 \? |Math\.round\(goal|goal \* 100$|\(?-?\w+ \* [\d.]+\)\.toFixed|shown\[key\]\.toFixed|to\.toFixed|max > 0 \? Math\.min|\w+ === 1 \? \"\" : \"s\"$|(after|buffer|need|now|pct|skip|k|left|label)$", expr) or expr in ("obtainium", "message", "repoURL", "key", "res.status", "size", "(a.name)"):
         continue
     dangerous.append(expr)
 check(not dangerous, f"script.js: review unescaped interpolations -> {sorted(set(dangerous))}")
