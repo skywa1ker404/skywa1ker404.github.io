@@ -210,15 +210,52 @@
     container.innerHTML = releases
       .map((r, i) => {
         const title = r.name || r.tag_name || "Release";
-        return `<details class="release"${i === 0 ? " open" : ""}>
-          <summary><span>${escapeHTML(title)}${r.prerelease ? " (pre-release)" : ""}</span><span class="muted">${escapeHTML(formatDate(r.published_at))}</span></summary>
-          <div class="release-body">
+        return `<details class="release"${i === 0 ? ' open data-open="true"' : ""}>
+          <summary><span class="release-title">${escapeHTML(title)}${r.prerelease ? " (pre-release)" : ""}</span><span class="muted">${escapeHTML(formatDate(r.published_at))}</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="release-body"><div class="release-inner">
             <div class="notes">${renderNotes(r.body)}</div>
             <a href="${escapeHTML(safeURL(r.html_url))}" target="_blank" rel="noopener noreferrer">View this release on GitHub</a>
-          </div>
+          </div></div>
         </details>`;
       })
       .join("");
+    container.querySelectorAll("details.release").forEach(animateDetails);
+  }
+
+  /* Opens and closes a release block by animating its height. The browser's own toggle runs instead
+     when the device asks for reduced motion. */
+  function animateDetails(details) {
+    const summary = details.querySelector("summary");
+    const body = details.querySelector(".release-body");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let anim = null;
+
+    details.addEventListener("toggle", () => {
+      if (!anim) details.dataset.open = String(details.open);
+    });
+
+    summary.addEventListener("click", (event) => {
+      if (reduced.matches || !body.animate) return;
+      event.preventDefault();
+      const opening = !details.open;
+      if (anim) anim.cancel();
+      details.dataset.open = String(opening);
+      if (opening) details.open = true;
+      const full = body.scrollHeight;
+      const frames = opening ? [{ height: "0px", opacity: 0 }, { height: `${full}px`, opacity: 1 }] : [{ height: `${body.offsetHeight}px`, opacity: 1 }, { height: "0px", opacity: 0 }];
+      body.style.overflow = "hidden";
+      anim = body.animate(frames, { duration: 380, easing: "cubic-bezier(0.3, 1, 0.4, 1)" });
+      const done = () => {
+        if (!opening) details.open = false;
+        body.style.overflow = "";
+        anim = null;
+      };
+      anim.onfinish = done;
+      anim.oncancel = () => {
+        body.style.overflow = "";
+        anim = null;
+      };
+    });
   }
 
   const apkRow = (a) => `<div class="apk${recommended(a.variant) ? " apk-best" : ""}">

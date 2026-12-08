@@ -28,6 +28,7 @@ const PRIVACY_UPDATED = "December 7, 2026";
 const stamp = (file) => createHash("sha1").update(readFileSync(join(ROOT, file))).digest("hex").slice(0, 8);
 const CSS_V = stamp("styles.css");
 const JS_V = stamp("script.js");
+const OG_V = stamp("assets/og.png");
 
 const projects = JSON.parse(readFileSync(join(ROOT, "data/projects.json"), "utf8"));
 
@@ -131,14 +132,14 @@ function shell({ path, title, description, body, jsonld, noindex = false, ogType
   <meta property="og:title" content="${esc(fullTitle)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${SITE}${ogImage}">
+  <meta property="og:image" content="${SITE}${ogImage}?v=${OG_V}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${esc(NAME)}: Android apps, built in the open.">
+  <meta property="og:image:alt" content="${esc(NAME)}: open-source Android apps, starting with Absencium, a student companion for attendance, notes and deadlines.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(fullTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
-  <meta name="twitter:image" content="${SITE}${ogImage}">
+  <meta name="twitter:image" content="${SITE}${ogImage}?v=${OG_V}">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
